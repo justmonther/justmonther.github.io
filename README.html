@@ -1,933 +1,655 @@
-# justmonther.github.io
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>المساعد الدراسي التفاعلي للامتحان النهائي - علم النفس المرضي</title>
+    <title>الدليل الدراسي الشامل والموحد للاختبار النهائي - علم النفس المرضي</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     
-    <!-- Chosen Palette: SwiftUI Light Minimalist (Background: #f4f4f7, Base Container: #ffffff, Slate: #0f172a, Sky: #0284c7, Indigo: #4f46e5, Amber: #b45309, Violet: #7c3aed, Teal: #0d9488) -->
-    <!-- Application Structure Plan: Designing a highly polished, distraction-free study tool modeled after modern iOS/SwiftUI design languages. We removed emojis in favor of custom CSS geometric micro-icons, shortened and optimized the sticky header, minimized padding for mobile devices, and replaced the repetitive dashboard with a "Cognitive Syllabus Map" (Interactive Checklist) to facilitate structured progression. Active Recall is dynamically embedded in all criteria blocks. -->
-    <!-- Visualization & Content Choices: 
-         1. Diagnostic Durations (Logarithmic Horizontal Bar Chart - Chart.js): For visualizing exact temporal criteria differences.
-         2. Bipolar I vs Bipolar II Dynamics (Radar Chart - Chart.js): For clarifying the complex distinction of manic vs hypomanic episodes.
-         NO SVG/Mermaid: Confirmed. No SVGs used; visual indicators are constructed strictly via CSS and Unicode glyphs. -->
+    <!-- Chosen Palette: Medium Editorial Warm Minimalist 
+         - Page Background: #fbfbfa (Soft Editorial Ivory)
+         - Container Background: #ffffff
+         - Primary Text: #1a1a1a (Deep Charcoal)
+         - Secondary Text: #575757 (Muted Muted Muted Gray)
+         - Elegant Accent: #854d0e (Rich Muted Gold / Brass) 
+         - Underline/Highlight: #fef08a (Soft Amber Highlight) -->
+    <!-- Application Structure Plan: We designed a distraction-free, beautifully typographed single-column study application modeled after Medium's reading experience. All diagnostic criteria (DSM-5), comparisons, and key professor questions are formatted into highly readable editorial layouts. The distracting charts are replaced with beautifully structured typographic comparisons. High contrast, warm colors, and a clean horizontal category bar ensure a premium experience on both mobile and desktop. -->
     <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
 
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;750;800&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&display=swap');
         
         body {
-            font-family: 'Tajawal', sans-serif;
-            background-color: #f4f4f7;
-            color: #1e293b;
+            font-family: 'Almarai', sans-serif;
+            background-color: #fbfbfa;
+            color: #1a1a1a;
+            -webkit-font-smoothing: antialiased;
         }
 
-        .chart-container {
-            position: relative;
-            width: 100%;
-            height: 280px;
-            max-height: 350px;
-            padding: 0.75rem;
-            background: #ffffff;
-            border-radius: 12px;
-            border: 1px solid #e2e8f0;
+        .reading-container {
+            max-width: 680px; /* Golden reading width for maximum comprehension */
+            margin-left: auto;
+            margin-right: auto;
         }
 
-        .nav-link.active {
-            background-color: #0f172a;
-            color: #ffffff;
-            font-weight: 750;
-            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.15);
+        /* Large comfortable body text sizes for high readability as in Medium App */
+        .editorial-body-text {
+            font-size: 1.1rem; /* Large and clear */
+            line-height: 1.9; /* Spacious line height for effortless scanning */
         }
 
-        .active-recall-hidden {
-            filter: blur(4px);
+        @media (min-width: 768px) {
+            .editorial-body-text {
+                font-size: 1.2rem; /* Slightly larger on desktop */
+            }
+        }
+
+        /* Active Recall Smooth Blur Toggle */
+        .recall-blank {
+            filter: blur(5px);
+            background-color: #ededec;
+            border-radius: 4px;
+            padding: 0 4px;
+            cursor: pointer;
             user-select: none;
-            pointer-events: none;
-            transition: filter 0.25s ease;
+            transition: filter 0.25s ease, background-color 0.25s ease;
+            display: inline-block;
         }
 
-        .active-recall-revealed {
+        .recall-blank.revealed {
             filter: blur(0) !important;
-            user-select: auto !important;
-            pointer-events: auto !important;
-            background-color: #fef08a !important; /* Yellow 200 highlight */
+            background-color: #fef08a !important; /* Soft gold highlight */
+            user-select: auto;
         }
 
-        /* Custom SwiftUI style icons using simple HTML shapes */
-        .swiftui-icon {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 24px;
-            height: 24px;
-            border-radius: 6px;
-            font-weight: bold;
-            font-size: 0.8rem;
+        /* Horizontal scrolling tab list scrollbar removal */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
         }
 
-        .mobile-nav-active {
-            color: #0f172a;
-            font-weight: 750;
+        /* Elegant vertical text border for focus points */
+        .editorial-quote {
+            border-right: 3px solid #854d0e;
+            padding-right: 1.25rem;
+            margin: 1.5rem 0;
+            font-style: italic;
         }
     </style>
 </head>
-<body class="antialiased min-h-screen flex flex-col pb-16 lg:pb-0">
+<body class="min-h-screen flex flex-col antialiased">
 
-    <!-- Compact SwiftUI Slim Header -->
-    <header class="bg-white border-b border-stone-200 py-2.5 px-4 z-40 shadow-xs">
-        <div class="max-w-7xl mx-auto flex flex-row justify-between items-center gap-2">
-            <div class="flex items-center gap-2.5">
-                <div class="w-7 h-7 bg-slate-900 rounded-lg flex items-center justify-center text-white text-sm font-extrabold">&#127891;</div>
-                <div>
-                    <h1 class="text-base font-extrabold text-slate-900 leading-tight">المساعد الأكاديمي التفاعلي</h1>
-                    <p class="text-[10px] text-slate-500">منهج علم النفس المرضي الكامل المعتمد على الدليل الخامس (DSM-5)</p>
-                </div>
-            </div>
-            
-            <div class="flex items-center gap-2">
-                <!-- Slim Recall Switcher -->
-                <button id="toggle-recall-btn" onclick="toggleActiveRecallMode()" class="bg-amber-100 hover:bg-amber-200 text-amber-900 text-[10px] sm:text-xs px-2.5 py-1.5 rounded-lg font-bold border border-amber-300 transition flex items-center gap-1">
-                    <span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span>
-                    <span id="recall-btn-text">تفعيل وضع الحفظ التفاعلي</span>
-                </button>
+    <!-- Sub-Navigation Category Slider (Sticky Top as the Primary Header) -->
+    <nav class="bg-white border-b border-stone-100 sticky top-0 z-40 shadow-xs">
+        <div class="reading-container px-4">
+            <div class="flex gap-6 overflow-x-auto py-3.5 hide-scrollbar text-xs font-bold text-stone-500 whitespace-nowrap">
+                <button onclick="switchTab('overview')" class="tab-btn pb-1 text-stone-900 border-b-2 border-stone-900" id="tab-overview">أسئلة الأستاذ والمنهجية</button>
+                <button onclick="switchTab('neuro-psycho')" class="tab-btn pb-1 hover:text-stone-900" id="tab-neuro-psycho">العصاب والذهان</button>
+                <button onclick="switchTab('anxiety')" class="tab-btn pb-1 hover:text-stone-900" id="tab-anxiety">اضطراب القلق العام</button>
+                <button onclick="switchTab('ocd-trauma')" class="tab-btn pb-1 hover:text-stone-900" id="tab-ocd-trauma">الوسواس والصدمة</button>
+                <button onclick="switchTab('mood')" class="tab-btn pb-1 hover:text-stone-900" id="tab-mood">اضطرابات المزاج</button>
+                <button onclick="switchTab('somatic-diss')" class="tab-btn pb-1 hover:text-stone-900" id="tab-somatic-diss">الجسدية والانفصالية</button>
             </div>
         </div>
-    </header>
+    </nav>
 
-    <!-- Main Workspace -->
-    <div class="flex-grow max-w-7xl mx-auto w-full px-2 sm:px-6 lg:px-8 py-4 flex flex-col lg:flex-row gap-4">
-        
-        <!-- Sidebar Navigation (Desktop) -->
-        <aside class="hidden lg:block lg:w-1/4 flex-shrink-0">
-            <div class="bg-white rounded-xl border border-stone-200 p-4 sticky top-16 shadow-sm">
-                
-                <!-- Instant Search Bar -->
-                <div class="mb-4">
-                    <label for="search-input" class="block text-[11px] font-bold text-slate-500 mb-1">الوصول السريع للمواضيع والاضطرابات:</label>
-                    <input type="text" id="search-input" onkeyup="performSearch()" placeholder="بحث سريع في المعايير أو الفروقات..." class="w-full text-xs px-2.5 py-2 rounded-lg border border-slate-200 focus:outline-none focus:ring-1 focus:ring-slate-900 bg-stone-50">
-                </div>
+    <!-- Main Content Area -->
+    <main class="flex-grow px-4 sm:px-6 py-6">
+        <div class="reading-container" id="tab-content">
+            <!-- Dynamic content injected here -->
+        </div>
+    </main>
 
-                <h2 class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider mb-2 border-b pb-1">محتوى الامتحان النهائي</h2>
-                <ul class="space-y-1 text-xs" id="desktop-menu">
-                    <li>
-                        <button onclick="loadSection('intro')" class="nav-link w-full text-right px-3 py-2 rounded-lg text-slate-600 hover:bg-stone-50 transition duration-150 flex items-center justify-between">
-                            <span class="flex items-center gap-2"><span class="swiftui-icon bg-slate-100 text-slate-700">◈</span> الخريطة المعرفية والأسئلة الشاملة</span>
-                        </button>
-                    </li>
-                    <li>
-                        <button onclick="loadSection('neuro-psycho')" class="nav-link w-full text-right px-3 py-2 rounded-lg text-slate-600 hover:bg-stone-50 transition duration-150 flex items-center justify-between">
-                            <span class="flex items-center gap-2"><span class="swiftui-icon bg-emerald-100 text-emerald-800">◇</span> العصاب والذهان (المقارنة)</span>
-                        </button>
-                    </li>
-                    <li>
-                        <button onclick="loadSection('anxiety-dis')" class="nav-link w-full text-right px-3 py-2 rounded-lg text-slate-600 hover:bg-stone-50 transition duration-150 flex items-center justify-between">
-                            <span class="flex items-center gap-2"><span class="swiftui-icon bg-sky-100 text-sky-800">⊚</span> اضطراب القلق العام (GAD)</span>
-                        </button>
-                    </li>
-                    <li>
-                        <button onclick="loadSection('ocd-trauma-dis')" class="nav-link w-full text-right px-3 py-2 rounded-lg text-slate-600 hover:bg-stone-50 transition duration-150 flex items-center justify-between">
-                            <span class="flex items-center gap-2"><span class="swiftui-icon bg-indigo-100 text-indigo-800">✦</span> الوسواس القهري واضطرابات الصدمة</span>
-                        </button>
-                    </li>
-                    <li>
-                        <button onclick="loadSection('mood-dis')" class="nav-link w-full text-right px-3 py-2 rounded-lg text-slate-600 hover:bg-stone-50 transition duration-150 flex items-center justify-between">
-                            <span class="flex items-center gap-2"><span class="swiftui-icon bg-amber-100 text-amber-800">▲</span> اضطرابات المزاج (الفصل 5)</span>
-                        </button>
-                    </li>
-                    <li>
-                        <button onclick="loadSection('somatic-diss')" class="nav-link w-full text-right px-3 py-2 rounded-lg text-slate-600 hover:bg-stone-50 transition duration-150 flex items-center justify-between">
-                            <span class="flex items-center gap-2"><span class="swiftui-icon bg-violet-100 text-violet-800">●</span> الاضطرابات الانفصالية والجسدية</span>
-                        </button>
-                    </li>
-                </ul>
+    <!-- Floating Elegant Recall Button (iOS Style FAB) -->
+    <button onclick="toggleGlobalRecall()" id="recall-toggle-btn" class="fixed bottom-6 left-6 z-50 bg-stone-900 text-white hover:bg-stone-800 text-xs font-bold px-4 py-3 rounded-full shadow-lg border border-stone-800 transition-all flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-yellow-400"></span>
+        <span id="recall-btn-label">تفعيل التسميع الذاتي (إخفاء الإجابات)</span>
+    </button>
 
-                <div class="mt-5 p-2.5 bg-stone-50 rounded-lg border border-stone-200 text-[10px] text-stone-500 leading-relaxed">
-                    <strong class="text-slate-800 block mb-0.5">مبدأ الحفظ التفاعلي (Active Recall):</strong>
-                    قم بتمكين وضع الحفظ لتغطية الكلمات الرئيسية والتشخيصية الهامة. اضغط على أي جزء مموه لكشفه واختبار ذاكرتك فوراً.
-                </div>
-            </div>
-        </aside>
-
-        <!-- Main Content Area -->
-        <main class="w-full lg:w-3/4 flex flex-col gap-4" id="main-content">
-        </main>
-
-    </div>
-
-    <!-- Sticky Bottom Navigation (Mobile Only - Elegant Low Profile) -->
-    <div class="lg:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-stone-200 shadow-md z-50 py-1 px-1 flex justify-around text-center">
-        <button onclick="loadSection('intro')" class="mobile-nav-btn flex flex-col items-center justify-center text-stone-500 hover:text-slate-900 transition w-1/6">
-            <span class="text-base font-bold">◈</span>
-            <span class="text-[9px] mt-0.5">الرئيسية</span>
-        </button>
-        <button onclick="loadSection('neuro-psycho')" class="mobile-nav-btn flex flex-col items-center justify-center text-stone-500 hover:text-slate-900 transition w-1/6">
-            <span class="text-base font-bold">◇</span>
-            <span class="text-[9px] mt-0.5">العصاب</span>
-        </button>
-        <button onclick="loadSection('anxiety-dis')" class="mobile-nav-btn flex flex-col items-center justify-center text-stone-500 hover:text-slate-900 transition w-1/6">
-            <span class="text-base font-bold">⊚</span>
-            <span class="text-[9px] mt-0.5">القلق</span>
-        </button>
-        <button onclick="loadSection('ocd-trauma-dis')" class="mobile-nav-btn flex flex-col items-center justify-center text-stone-500 hover:text-slate-900 transition w-1/6">
-            <span class="text-base font-bold">✦</span>
-            <span class="text-[9px] mt-0.5">الوسواس</span>
-        </button>
-        <button onclick="loadSection('mood-dis')" class="mobile-nav-btn flex flex-col items-center justify-center text-stone-500 hover:text-slate-900 transition w-1/6">
-            <span class="text-base font-bold">▲</span>
-            <span class="text-[9px] mt-0.5">المزاج</span>
-        </button>
-        <button onclick="loadSection('somatic-diss')" class="mobile-nav-btn flex flex-col items-center justify-center text-stone-500 hover:text-slate-900 transition w-1/6">
-            <span class="text-base font-bold">●</span>
-            <span class="text-[9px] mt-0.5">الجسدية</span>
-        </button>
-    </div>
+    <!-- Footer -->
+    <footer class="bg-white border-t border-stone-100 py-6 text-center text-xs text-stone-400">
+        <div class="reading-container px-4">
+            <p class="mb-1">مُعد خصيصاً للدراسة المركزة والمراجعة النهائية للاختبار النهائي من واقع فصول الكتاب والمحاضرات.</p>
+            <p>جميع المعايير متوافقة 100% مع الدليل التشخيصي والإحصائي الخامس (DSM-5).</p>
+        </div>
+    </footer>
 
     <script>
-        // Highly expanded database incorporating maximum detail from DSM-5 curriculum for these chapters.
-        const appData = {
-            intro: {
-                title: "خريطة المذاكرة التفاعلية والتقدم المنهجي",
-                intro: "أهلاً بك في منصة المذاكرة المخصصة للامتحان النهائي. تم تطوير هذا الفهرس الخرائطي لتنظيم المعرفة ومساعدتك على مراجعة الفصول وحل أهم الأسئلة المقالية والتعليلات الدقيقة التي حددها الأستاذ.",
-                content: `
-                    <!-- Syllabus Cognitive Map (Study Tree Checklist) -->
-                    <div class="bg-white rounded-xl border border-stone-200 p-4 shadow-xs">
-                        <div class="flex items-center gap-2 mb-3">
-                            <div class="w-1.5 h-4 bg-slate-900 rounded-full"></div>
-                            <h3 class="text-sm font-extrabold text-slate-800">خريطة السيلبوس المعرفية (تتبع تقدمك)</h3>
-                        </div>
-                        <p class="text-[11px] text-slate-500 mb-4">اضغط على الموضوعات التي قمت بإنهاء مذاكرتها لتتبع خطتك الدراسية حتى ليلة الامتحان:</p>
+        const contentData = {
+            overview: `
+                <article class="space-y-6">
+                    <h1 class="text-2xl sm:text-3xl font-extrabold text-stone-900 leading-tight">الأسئلة والتعليلات الأكاديمية الهامة للامتحان</h1>
+                    <p class="text-sm text-stone-500">الإجابات النموذجية المفصلة للأسئلة والملاحظات التي أكد عليها الأستاذ</p>
+                    
+                    <hr class="border-stone-100 my-4">
+
+                    <!-- Question 1: Bipolar I vs Bipolar II -->
+                    <div class="p-5 bg-white rounded-lg border border-stone-150 active-recall-section space-y-3">
+                        <span class="text-[10px] font-bold text-yellow-850 bg-yellow-50 px-2.5 py-1 rounded-full">سؤال المقارنة الأهم</span>
+                        <h3 class="font-extrabold text-base text-stone-900 mt-1">س: ما الفرق بين اضطراب ثنائي القطب من النوع الأول (Bipolar I) واضطراب ثنائي القطب من النوع الثاني (Bipolar II) من حيث: نوع النوبات وشدتها، ومدى تأثيرها الوظيفي وذلك وفق معايير DSM-5؟</h3>
                         
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-                            <label class="flex items-center gap-3 p-2.5 rounded-lg border border-stone-200 bg-stone-50 cursor-pointer hover:bg-slate-50 transition">
-                                <input type="checkbox" checked class="w-4 h-4 rounded text-slate-900 focus:ring-slate-900">
-                                <div class="text-right">
-                                    <span class="block text-xs font-bold text-slate-800">التشخيص الفارق الأساسي</span>
-                                    <span class="block text-[10px] text-slate-500">10 فروقات علمية بين العصاب والذهان</span>
-                                </div>
-                            </label>
+                        <div class="editorial-body-text text-stone-700 space-y-4">
+                            <div>
+                                <h4 class="font-bold text-stone-900">أولاً: اضطراب ثنائي القطب من النوع الأول (Bipolar I Disorder)</h4>
+                                <ul class="list-disc list-inside space-y-2 mr-3 mt-1.5 text-stone-600">
+                                    <li><strong>نوع النوبات:</strong> يُشخَّص هذا الاضطراب عند وجود <span class="recall-blank">نوبة هوس كاملة (Manic Episode) واحدة على الأقل</span> خلال حياة الفرد. ولا يشترط حدوث نوبة اكتئاب كبرى لتأكيد التشخيص (رغم حدوثها الفعلي الشائع في معظم الحالات).</li>
+                                    <li><strong>المدة والشدة:</strong> تستمر نوبة الهوس الكاملة <span class="recall-blank">أسبوعاً واحداً على الأقل</span> طوال اليوم في أغلب الأيام، أو أي مدة إذا تطلبت الحالة التنويم بالمستشفى. تتميز بارتفاع أو تهيج شديد في المزاج، العظمة، قلة الحاجة للنوم، وتطاير الأفكار، وقد يصاحبها ظهور <span class="recall-blank">أعراض ذهانية (مثل الهلاوس أو الضلالات)</span>.</li>
+                                    <li><strong>التأثير الوظيفي:</strong> تسبب نوبة الهوس <span class="recall-blank">خللاً واضحاً وشديداً في الأداء</span> الاجتماعي والمهني والأكاديمي، وتجعل الفرد غير قادر على ممارسة مسؤولياته اليومية بصورة طبيعية.</li>
+                                </ul>
+                            </div>
 
-                            <label class="flex items-center gap-3 p-2.5 rounded-lg border border-stone-200 bg-stone-50 cursor-pointer hover:bg-slate-50 transition">
-                                <input type="checkbox" class="w-4 h-4 rounded text-slate-900 focus:ring-slate-900">
-                                <div class="text-right">
-                                    <span class="block text-xs font-bold text-slate-800">اضطراب القلق العام (GAD)</span>
-                                    <span class="block text-[10px] text-slate-500">معايير DSM-5 والأعراض الستة والأعصاب</span>
-                                </div>
-                            </label>
-
-                            <label class="flex items-center gap-3 p-2.5 rounded-lg border border-stone-200 bg-stone-50 cursor-pointer hover:bg-slate-50 transition">
-                                <input type="checkbox" class="w-4 h-4 rounded text-slate-900 focus:ring-slate-900">
-                                <div class="text-right">
-                                    <span class="block text-xs font-bold text-slate-800">طيف الوسواس القهري والاكتناز</span>
-                                    <span class="block text-[10px] text-slate-500">الاكتناز وصعوبة التفريط، وتشوه الجسد والعيوب غير المرئية</span>
-                                </div>
-                            </label>
-
-                            <label class="flex items-center gap-3 p-2.5 rounded-lg border border-stone-200 bg-stone-50 cursor-pointer hover:bg-slate-50 transition">
-                                <input type="checkbox" class="w-4 h-4 rounded text-slate-900 focus:ring-slate-900">
-                                <div class="text-right">
-                                    <span class="block text-xs font-bold text-slate-800">اضطرابات الصدمة والكرب (PTSD/ASD)</span>
-                                    <span class="block text-[10px] text-slate-500">أعراض الصدمة الأربعة والفرق الزمني الحاسم</span>
-                                </div>
-                            </label>
-
-                            <label class="flex items-center gap-3 p-2.5 rounded-lg border border-stone-200 bg-stone-50 cursor-pointer hover:bg-slate-50 transition">
-                                <input type="checkbox" class="w-4 h-4 rounded text-slate-900 focus:ring-slate-900">
-                                <div class="text-right">
-                                    <span class="block text-xs font-bold text-slate-800">اضطرابات المزاج (الفصل الخامس)</span>
-                                    <span class="block text-[10px] text-slate-500">طيف الاكتئاب، وعسر المزاج، وتقلبات القطبين ومقارنتها</span>
-                                </div>
-                            </label>
-
-                            <label class="flex items-center gap-3 p-2.5 rounded-lg border border-stone-200 bg-stone-50 cursor-pointer hover:bg-slate-50 transition">
-                                <input type="checkbox" class="w-4 h-4 rounded text-slate-900 focus:ring-slate-900">
-                                <div class="text-right">
-                                    <span class="block text-xs font-bold text-slate-800">الاضطرابات الانفصالية والجسدية (الفصل 8)</span>
-                                    <span class="block text-[10px] text-slate-500">قلق المرض، التحويلي، فقدان الذاكرة، وتبدد الشخصية والهوية</span>
-                                </div>
-                            </label>
+                            <div>
+                                <h4 class="font-bold text-stone-900">ثانياً: اضطراب ثنائي القطب من النوع الثاني (Bipolar II Disorder)</h4>
+                                <ul class="list-disc list-inside space-y-2 mr-3 mt-1.5 text-stone-600">
+                                    <li><strong>نوع النوبات:</strong> يُشخَّص هذا الاضطراب عند وجود <span class="recall-blank">نوبة هوس خفيف (Hypomanic Episode) واحدة على الأقل + نوبة اكتئاب كبرى واحدة على الأقل</span>، مع عدم حدوث أي نوبة هوس كاملة طوال حياة المريض.</li>
+                                    <li><strong>المدة والشدة:</strong> تستمر نوبة الهوس الخفيف <span class="recall-blank">أربعة أيام متتالية على الأقل</span>. وتتميز بأعراض مشابهة للهوس ولكنها أقل شدة وحدّة، و<span class="recall-blank">لا يصاحبها أعراض ذهانية إطلاقاً</span> ولا تستدعي التنويم بالمستشفى (إذا ظهر الذهان يتحول التشخيص تلقائياً إلى نوبة هوس كاملة ونوع أول).</li>
+                                    <li><strong>التأثير الوظيفي:</strong> التأثير الوظيفي خلال نوبة الهوس الخفيف يكون محدوداً نسبياً ولا يسبب تدهوراً اجتماعياً شديداً، بينما يكون <span class="recall-blank">العبء الأكبر والمعاناة ناتجة عن نوبات الاكتئاب الكبرى</span> التي غالباً ما تكون متكررة وممتدة وتعيق الحياة اليومية تماماً.</li>
+                                </ul>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Test Specific Q&As Card -->
-                    <div class="bg-white rounded-xl border border-stone-200 p-4 shadow-xs mt-4">
-                        <div class="flex items-center gap-2 mb-3">
-                            <div class="w-1.5 h-4 bg-amber-500 rounded-full"></div>
-                            <h3 class="text-sm font-extrabold text-slate-800">الأسئلة والتعليلات الأكثر تكراراً في الامتحانات</h3>
-                        </div>
+                    <hr class="border-stone-100 my-4">
+
+                    <!-- Question 2: Suicide Evaluation in Depression -->
+                    <div class="p-5 bg-white rounded-lg border border-stone-150 active-recall-section space-y-3">
+                        <span class="text-[10px] font-bold text-yellow-850 bg-yellow-50 px-2.5 py-1 rounded-full">سؤال مقالي سريري مهم</span>
+                        <h3 class="font-extrabold text-base text-stone-900 mt-1">س: لماذا يعد تقييم الأفكار الانتحارية جزءاً أساسياً في تشخيص الاكتئاب؟</h3>
+                        <p class="editorial-body-text text-stone-700">
+                            يُعد تقييم الأفكار الانتحارية جزءاً أساسياً في تشخيص الاكتئاب وفق DSM-5 لثلاثة أسباب رئيسية:
+                        </p>
+                        <ol class="list-decimal list-inside space-y-2 editorial-body-text text-stone-600 mr-2">
+                            <li><strong>معيار تشخيصي رئيسي:</strong> تُعد الأفكار المتكررة حول الموت أو الانتحار <span class="recall-blank">أحد الأعراض التسعة الأساسية</span> لتشخيص نوبة الاكتئاب الجسيم.</li>
+                            <li><strong>تحديد درجة الخطورة السريرية:</strong> وجود هذه الأفكار يشير مباشرة إلى شدة الاضطراب وارتفاع مستوى الخطورة السريرية التي تهدد حياة الفرد.</li>
+                            <li><strong>رسم خطة التدخل الوقائي:</strong> يساعد الاستقصاء الدقيق للأفكار الانتحارية المعالج في تحديد مدى الحاجة لتنفيذ إجراءات عاجلة (مثل حجز المريض بالمستشفى أو تشديد الرقابة الأسرية) لحماية المريض من إيذاء نفسه.</li>
+                        </ol>
+                    </div>
+
+                    <hr class="border-stone-100 my-4">
+
+                    <!-- Section: Reasoning and Explanations (علل) -->
+                    <div class="p-5 bg-white rounded-lg border border-stone-150 active-recall-section space-y-4">
+                        <span class="text-[10px] font-bold text-yellow-850 bg-yellow-50 px-2.5 py-1 rounded-full">التعليلات العلمية المقررة</span>
                         
                         <div class="space-y-4">
-                            <!-- Q1: Bipolar -->
-                            <div class="border border-stone-150 rounded-lg p-3 bg-stone-50 active-recall-item">
-                                <span class="text-[9px] font-bold text-amber-700 bg-amber-100 px-1.5 py-0.5 rounded">مقارنة ثنائي القطب (I) و (II)</span>
-                                <h4 class="font-bold text-xs text-slate-800 mt-1 mb-2">كيف نفرق بين ثنائي القطب الأول والثاني وفق DSM-5؟</h4>
-                                <div class="text-[11px] text-slate-600 space-y-1">
-                                    <p><strong>ثنائي القطب الأول:</strong> يتطلب <span class="bg-amber-100 font-bold px-1 rounded">نوبة هوس كاملة واحدة على الأقل</span> (تستمر أسبوعاً على الأقل)، تؤثر وظيفياً بشدة وتتطلب دخول المستشفى، وقد تشمل أعراضاً ذهانية.</p>
-                                    <p><strong>ثنائي القطب الثاني:</strong> يتطلب <span class="bg-amber-100 font-bold px-1 rounded">نوبة هوس خفيف (Hypomania) واحدة على الأقل لمدة 4 أيام متتالية</span> + <span class="bg-amber-100 font-bold px-1 rounded">نوبة اكتئاب جسيم</span>، دون حدوث نوبة هوس كاملة إطلاقاً، ولا تتطلب مستشفى ولا تشمل ذهان.</p>
-                                </div>
+                            <div>
+                                <h4 class="font-bold text-sm text-stone-900">س1: علل: اضطراب الاكتئاب يعد اضطراباً عارضياً (Episodic)؟</h4>
+                                <p class="editorial-body-text text-stone-600 mt-1">
+                                    <strong>الجواب النموذجية:</strong> لأن أعراض الاكتئاب لا تستمر مدى الحياة بنمط واحد، بل تظهر على شكل <span class="recall-blank">نوبات عارضة ومؤقتة (Episodes)</span> تستمر لعدة أسابيع أو أشهر ثم تتلاشى ويخف تأثيرها، ليعود المريض بعدها لمستوى أدائه الطبيعي والاعتيادي قبل حدوث النوبة.
+                                </p>
                             </div>
 
-                            <!-- Q2: Suicide -->
-                            <div class="border border-stone-150 rounded-lg p-3 bg-stone-50 active-recall-item">
-                                <span class="text-[9px] font-bold text-rose-700 bg-rose-100 px-1.5 py-0.5 rounded">تقييم الأفكار الانتحارية</span>
-                                <h4 class="font-bold text-xs text-slate-800 mt-1 mb-2">علل: أهمية تقييم الأفكار الانتحارية في تشخيص الاكتئاب؟</h4>
-                                <p class="text-[11px] text-slate-600">لأن الأفكار الانتحارية هي <span class="bg-amber-100 font-bold px-1 rounded">أحد الأعراض التسعة الرئيسية لنوبة الاكتئاب الجسيم</span>، ويحدد وجودها مستوى الشدة والخطورة السريرية التي تملي رسم خطة التدخل الطارئة لحماية المريض.</p>
+                            <div>
+                                <h4 class="font-bold text-sm text-stone-900">س2: علل: الاضطرابات ثنائية القطب أُطلق عليها وصف "القطبية"؟</h4>
+                                <p class="editorial-body-text text-stone-600 mt-1">
+                                    <strong>الجواب النموذجية:</strong> لأن تقلبات المزاج وصعوده وهبوطه لدى المريض تتأرجح وتتحرك في اتجاهين متعاكسين كالأقطاب الجغرافية أو المغناطيسية؛ حيث يتناوب المريض بين <span class="recall-blank">قطب مرتفع ومنفعل جداً (نوبة هوس أو هوس خفيف)</span> وبين <span class="recall-blank">قطب منخفض ومكتئب تماماً (نوبة اكتئاب كبرى)</span>.
+                                </p>
                             </div>
 
-                            <!-- Q3: Scientific Reasoning -->
-                            <div class="border border-stone-150 rounded-lg p-3 bg-stone-50 active-recall-item">
-                                <span class="text-[9px] font-bold text-slate-700 bg-slate-200 px-1.5 py-0.5 rounded">أسئلة التعليلات الأكاديمية</span>
-                                <div class="space-y-1.5 text-[11px] text-slate-600 mt-1">
-                                    <p><strong>علل: الاكتئاب اضطراب عارضي؟</strong> لأن أعراضه تسير على شكل <span class="bg-amber-100 font-bold px-1 rounded">نوبات مستقلة (Episodes)</span> تزول ويعود بعدها المريض لنمطه الطبيعي.</p>
-                                    <p><strong>علل: إطلاق وصف القطبية على ثنائي القطب؟</strong> لأن تقلب المزاج فيه يتأرجح بين <span class="bg-amber-100 font-bold px-1 rounded">قطب مرتفع للغاية (الهوس)</span> و<span class="bg-blue-100 text-blue-900 font-bold px-1 rounded">قطب هابط للغاية (الاكتئاب)</span>.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Logarithmic Timeline of Diagnoses -->
-                    <div class="bg-white rounded-xl border border-stone-200 p-4 shadow-xs mt-4">
-                        <h4 class="font-bold text-slate-800 text-xs mb-2">الفروقات الزمنية للتشخيص (مقارنة بالأيام)</h4>
-                        <div class="chart-container">
-                            <canvas id="examTimelineChart"></canvas>
-                        </div>
-                    </div>
-                `
-            },
-            'neuro-psycho': {
-                title: "التشخيص الفارق العلمي (العصاب مقابل الذهان)",
-                intro: "هذا الجدول تم إعداده وصياغته بدقة بالغة وفق الكلمات التشخيصية والمصطلحات الدقيقة التي يعتمد عليها الأستاذ في التصحيح. ركز على المصلطحات الملونة باللون الأخضر والأحمر.",
-                content: `
-                    <div class="bg-white rounded-xl border border-stone-200 shadow-xs overflow-hidden">
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-xs text-right min-w-[650px]">
-                                <thead class="bg-slate-900 text-white">
-                                    <tr>
-                                        <th class="p-3 font-bold border-l border-slate-800 text-center w-10">م</th>
-                                        <th class="p-3 font-bold border-l border-slate-800 w-1/4">وجه المقارنة</th>
-                                        <th class="p-3 font-bold border-l border-slate-800 w-3/8 text-sky-100">المرض النفسي (العصاب)</th>
-                                        <th class="p-3 font-bold w-3/8 text-amber-100">المرض العقلي (الذهان)</th>
-                                    </tr>
-                                </thead>
-                                <tbody class="divide-y divide-stone-100 active-recall-item">
-                                    <tr class="hover:bg-slate-50/50 transition">
-                                        <td class="p-2.5 text-center font-bold text-slate-400">1</td>
-                                        <td class="p-2.5 font-bold bg-stone-50 border-l text-slate-800">الاستبصار (Insight)</td>
-                                        <td class="p-2.5 border-l text-emerald-700 font-medium">
-                                            <strong>مستبصر بالمرض:</strong> يعلم تماماً أنه يعاني ويبحث عن الطبيب بنفسه للتخلص من الألم.
-                                        </td>
-                                        <td class="p-2.5 text-rose-700 font-medium">
-                                            <strong>فاقد للاستبصار:</strong> ينكر مرضه تماماً ويرى أن الآخرين هم المرضى وغير الطبيعيين.
-                                        </td>
-                                    </tr>
-                                    <tr class="hover:bg-slate-50/50 transition">
-                                        <td class="p-2.5 text-center font-bold text-slate-400">2</td>
-                                        <td class="p-2.5 font-bold bg-stone-50 border-l text-slate-800">الصلة بالواقع</td>
-                                        <td class="p-2.5 border-l text-emerald-700">
-                                            <strong>محفوظة بالكامل:</strong> يتفاعل مع الأحداث الحقيقية ولا ينعزل عن واقعه اليومي.
-                                        </td>
-                                        <td class="p-2.5 text-rose-700">
-                                            <strong>منفصل عن الواقع:</strong> يبني عالماً موازياً بناءً على ضلالاته وهلاوسه الخاصة.
-                                        </td>
-                                    </tr>
-                                    <tr class="hover:bg-slate-50/50 transition">
-                                        <td class="p-2.5 text-center font-bold text-slate-400">3</td>
-                                        <td class="p-2.5 font-bold bg-stone-50 border-l text-slate-800">تأثر الشخصية</td>
-                                        <td class="p-2.5 border-l text-slate-600">
-                                            <strong>جزئي ومحدود:</strong> تظل الشخصية متماسكة وجوانب السلوك العام طبيعية.
-                                        </td>
-                                        <td class="p-2.5 text-rose-700">
-                                            <strong>تدهور كلي وشامل:</strong> تفكك وبناء متدهور وتفكيري منهار على كافة المستويات.
-                                        </td>
-                                    </tr>
-                                    <tr class="hover:bg-slate-50/50 transition">
-                                        <td class="p-2.5 text-center font-bold text-slate-400">4</td>
-                                        <td class="p-2.5 font-bold bg-stone-50 border-l text-slate-800">الهلاوس والضلالات</td>
-                                        <td class="p-2.5 border-l text-slate-500">
-                                            <strong>غائبة تماماً:</strong> لا تظهر لديه أي تزييفات حسية أو قناعات وهمية كاذبة.
-                                        </td>
-                                        <td class="p-2.5 text-rose-700 font-bold">
-                                            <strong>أعراض جوهرية:</strong> يعاني من الهلاوس السمعية/البصرية والضلالات الاضطهادية والشكوكية.
-                                        </td>
-                                    </tr>
-                                    <tr class="hover:bg-slate-50/50 transition">
-                                        <td class="p-2.5 text-center font-bold text-slate-400">5</td>
-                                        <td class="p-2.5 font-bold bg-stone-50 border-l text-slate-800">السلوك والمظهر</td>
-                                        <td class="p-2.5 border-l text-slate-600">
-                                            <strong>سلوك متوافق ومألوف:</strong> لا يتصرف بطريقة غريبة تثير ذعر الآخرين في العلن.
-                                        </td>
-                                        <td class="p-2.5 text-rose-700">
-                                            <strong>شاذ وغير متوقع:</strong> كلام مع النفس، استجابات عدوانية غير مبررة، وإهمال للمظهر والنظافة.
-                                        </td>
-                                    </tr>
-                                    <tr class="hover:bg-slate-50/50 transition">
-                                        <td class="p-2.5 text-center font-bold text-slate-400">6</td>
-                                        <td class="p-2.5 font-bold bg-stone-50 border-l text-slate-800">العلاج والدخول للمصحة</td>
-                                        <td class="p-2.5 border-l text-emerald-700">
-                                            <strong>طوعي ورغبي:</strong> يحضر طالباً الدعم والحلول للمصاعب الحياتية من تلقاء نفسه.
-                                        </td>
-                                        <td class="p-2.5 text-rose-700">
-                                            <strong>قسري وبمساعدة الآخرين:</strong> يرفض العلاج ويتم إحضاره بمساعدة ذويه أو جهات الرعاية.
-                                        </td>
-                                    </tr>
-                                    <tr class="hover:bg-slate-50/50 transition">
-                                        <td class="p-2.5 text-center font-bold text-slate-400">7</td>
-                                        <td class="p-2.5 font-bold bg-stone-50 border-l text-slate-800">الاستقرار الوظيفي</td>
-                                        <td class="p-2.5 border-l text-slate-600">
-                                            <strong>متوافق نسبياً:</strong> يمكنه الاستمرار في العمل وإدارة علاقاته رغم بعض الضيق.
-                                        </td>
-                                        <td class="p-2.5 text-rose-700">
-                                            <strong>عجز وتراجع حاد:</strong> يفشل في الاحتفاظ بوظيفته أو بناء أسرة متماسكة بشكل مستقل.
-                                        </td>
-                                    </tr>
-                                    <tr class="hover:bg-slate-50/50 transition">
-                                        <td class="p-2.5 text-center font-bold text-slate-400">8</td>
-                                        <td class="p-2.5 font-bold bg-stone-50 border-l text-slate-800">المسؤولية القانونية</td>
-                                        <td class="p-2.5 border-l text-emerald-700 font-bold">
-                                            <strong>مسؤول بالكامل:</strong> يحاسبه القانون لأن أهليته ووعيه بالواقع كامل السعة.
-                                        </td>
-                                        <td class="p-2.5 text-rose-700 font-bold">
-                                            <strong>غير مسؤول (فاقد الأهلية):</strong> تسقط عنه التبعية الجنائية لعدم إدراكه لطبيعة أفعاله.
-                                        </td>
-                                    </tr>
-                                    <tr class="hover:bg-slate-50/50 transition">
-                                        <td class="p-2.5 text-center font-bold text-slate-400">9</td>
-                                        <td class="p-2.5 font-bold bg-stone-50 border-l text-slate-800">التخاطب والكلام</td>
-                                        <td class="p-2.5 border-l text-slate-600">
-                                            <strong>منطقي ومترابط:</strong> يمكن فهم قصده والحديث معه بشكل متسق تماماً.
-                                        </td>
-                                        <td class="p-2.5 text-rose-700">
-                                            <strong>مفكك وضبابي:</strong> كلامه قد يفقد اتساقه البنائي والمنطقي (السلطة اللفظية الكلامية).
-                                        </td>
-                                    </tr>
-                                    <tr class="hover:bg-slate-50/50 transition">
-                                        <td class="p-2.5 text-center font-bold text-slate-400">10</td>
-                                        <td class="p-2.5 font-bold bg-stone-50 border-l text-slate-800">طبيعة المخاوف والأعراض</td>
-                                        <td class="p-2.5 border-l text-slate-600">
-                                            تتمركز حول القلق المستمر والتوتر والتحفيز الذاتي للخوف من أمور واقعية.
-                                        </td>
-                                        <td class="p-2.5 text-rose-700">
-                                            تتمحور حول هلوسات بصرية وسمعية وتدهور وجداني كامل وانقطاع الصلة بالواقع.
-                                        </td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                `
-            },
-            'anxiety-dis': {
-                title: "اضطراب القلق العام (GAD) وفق DSM-5",
-                intro: "يركز هذا الفصل على القلق والتوجس المفرط المستمر. قمنا بإدراج الأعراض الستة مع تسليط الضوء على الأبعاد المعرفية والبيولوجية والدوائية بدقة تامة.",
-                content: `
-                    <!-- GAD Definition -->
-                    <div class="bg-white rounded-xl border border-stone-200 p-4 shadow-xs mb-4">
-                        <div class="flex items-center gap-2 mb-2">
-                            <span class="w-1.5 h-3.5 bg-sky-500 rounded-full"></span>
-                            <h4 class="font-bold text-xs text-slate-800">تعريف ومفهوم القلق العام</h4>
-                        </div>
-                        <p class="text-[11px] text-slate-600 leading-relaxed active-recall-item">
-                            هو حالة مزمنة من <span class="bg-amber-100 font-bold px-1 rounded">القلق والتوجس المفرط (Apprehensive Expectation)</span> غير المبرر أو المتناسب مع حجم الأحداث اليومية والمواقف الحياتية، يعجز المريض عن التحكم فيه ويستغرق جزءاً كبيراً من تفكيره اليومي.
-                        </p>
-                    </div>
-
-                    <!-- DSM-5 Diagnostic Criteria GAD -->
-                    <div class="bg-white rounded-xl border border-stone-200 p-4 shadow-xs mb-4">
-                        <div class="flex items-center gap-2 mb-3">
-                            <span class="w-1.5 h-3.5 bg-sky-500 rounded-full"></span>
-                            <h4 class="font-bold text-xs text-slate-800">المعايير التشخيصية لـ GAD وفق الدليل الخامس</h4>
-                        </div>
-                        
-                        <div class="space-y-3 text-[11px] text-slate-700 active-recall-item">
-                            <div class="p-2.5 bg-stone-50 rounded border border-stone-200">
-                                <strong>المعيار أ (الزمن):</strong> قلق وتوجس مفرط في أغلب الأيام لمدة لا تقل عن <span class="bg-amber-100 font-bold px-1 rounded">6 أشهر</span> حيال عدد من الأحداث أو الأنشطة.
-                            </div>
-                            <div class="p-2.5 bg-stone-50 rounded border border-stone-200">
-                                <strong>المعيار ب (صعوبة التحكم):</strong> صعوبة شديدة في <span class="bg-rose-100 text-rose-900 font-bold px-1 rounded">السيطرة على هذا التوجس والقلق</span>.
-                            </div>
-                            <div class="p-2.5 bg-stone-50 rounded border border-stone-200">
-                                <strong>المعيار ج (الأعراض المصاحبة):</strong> يتطلب ظهور <span class="bg-amber-100 font-bold px-1.5 rounded">3 أعراض على الأقل</span> من الأعراض الستة التالية في أغلب الأيام الستة أشهر الأخيرة (يكفي عرض واحد للأطفال):
-                                <ul class="list-decimal list-inside space-y-1 mt-1.5 mr-2 text-slate-600">
-                                    <li>التململ أو التوتر الداخلي والشعور بالوقوف على الحافة النفسية.</li>
-                                    <li>سهولة وسرعة التعب والإرهاق الجسدي لأقل مجهود.</li>
-                                    <li>صعوبة التركيز أو فراغ العقل وتشتت الذهن.</li>
-                                    <li>الاستثارة وسرعة الغضب والانفعال تجاه المحيطين.</li>
-                                    <li><strong>توتر العضلات المستمر والملحوظ</strong> (عرض فسيولوجي جوهري ومميز لـ GAD).</li>
-                                    <li>اضطرابات النوم (صعوبة البدء فيه، النوم المتقطع، أو النوم غير المريح).</li>
-                                </ul>
-                            </div>
-                            <div class="p-2.5 bg-stone-50 rounded border border-stone-200">
-                                <strong>المعيار د (التأثير):</strong> يسبب القلق ضيقاً ملموساً وتراجعاً وتدهوراً في الأداء الاجتماعي أو الدراسي أو العملي.
-                            </div>
-                            <div class="p-2.5 bg-amber-50 text-amber-900 rounded border border-amber-200">
-                                <strong>المعيار هـ (الاستبعاد):</strong> عدم تسبب حالة طبية عامة (كفرط نشاط الغدة الدرقية) أو تعاطي مادة (كالكافيين والمنبهات) في إحراز هذا القلق.
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Causes & Treatment for GAD -->
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div class="bg-white rounded-xl border border-stone-200 p-4 shadow-xs">
-                            <h4 class="font-bold text-xs text-slate-800 mb-2 border-b pb-1">الأسباب والآليات البيولوجية والمعرفية</h4>
-                            <div class="text-[11px] text-slate-600 space-y-2">
-                                <p><strong>نقص ناقل GABA:</strong> تراجع في نشاط النواقل العصبية المثبطة للتوتر والقلق في الدماغ.</p>
-                                <p><strong>فرط اللوزة الدماغية (Amygdala):</strong> زيادة مفرطة في استجابة شبكة التنبيه بالخطر لمثيرات الحياة العادية.</p>
-                                <p><strong>المنظور المعرفي (بوركوفيك):</strong> يرى المريض القلق كأداة لا واعية لتجنب المشاعر والانفعالات السلبية الأكثر خطورة وعمقاً.</p>
-                            </div>
-                        </div>
-
-                        <div class="bg-white rounded-xl border border-stone-200 p-4 shadow-xs">
-                            <h4 class="font-bold text-xs text-slate-800 mb-2 border-b pb-1">مخطط التدخل والعلاج</h4>
-                            <div class="text-[11px] text-slate-600 space-y-2">
-                                <p><strong>العلاج المعرفي السلوكي (CBT):</strong> تدريب المريض على كشف الأفكار الكارثية، تدريبات الاسترخاء العضلي العميق، والتعرض للمواقف المقلقة لمنع التجنب.</p>
-                                <p><strong>العلاج الدوائي:</strong> استخدام مضادات الاكتئاب طويلة المفعول من عائلتي SSRIs و SNRIs، واستبعاد المهدئات قصيرة المدى إلا في الطوارئ الشديدة.</p>
-                            </div>
-                        </div>
-                    </div>
-                `
-            },
-            'ocd-trauma-dis': {
-                title: "اضطرابات طيف الوسواس القهري والاضطرابات المرتبطة بالصدمة",
-                intro: "يغطي هذا القسم الاضطرابات التي تتبع طيف الوسواس القهري (الاكتناز وتشوه الجسد) والاضطرابات الناتجة عن الصدمات النفسية ككرب ما بعد الصدمة والكرب الحاد.",
-                content: `
-                    <!-- OCD Spectrum: Hoarding & BDD -->
-                    <div class="bg-white rounded-xl border border-stone-200 p-4 shadow-xs mb-4">
-                        <div class="flex items-center gap-2 mb-3">
-                            <span class="w-1.5 h-3.5 bg-indigo-500 rounded-full"></span>
-                            <h4 class="font-bold text-xs text-slate-800">اضطرابات طيف الوسواس القهري (DSM-5)</h4>
-                        </div>
-                        
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-[11px]">
-                            <!-- Hoarding -->
-                            <div class="bg-stone-50 rounded-lg p-3 border border-stone-200 active-recall-item">
-                                <h5 class="font-bold text-indigo-900 mb-1.5">أ. اضطراب الاكتناز (Hoarding Disorder)</h5>
-                                <p class="text-slate-600 mb-2"><strong>المفهوم:</strong> صعوبة بالغة ومستمرة في التخلص من المقتنيات والأشياء بغض النظر عن قيمتها، بدافع الارتباط العاطفي القوي بها والضيق المفرط عند رميها.</p>
-                                <p class="text-slate-700"><strong>المعايير التشخيصية:</strong></p>
-                                <ul class="list-disc list-inside text-[10px] text-slate-500 space-y-1 mt-1">
-                                    <li>صعوبة مستمرة وشديدة في التخلص من الممتلكات.</li>
-                                    <li>تكدس وتراكم المقتنيات لدرجة غلق وحظر مناطق المعيشة الفعلية بالمنزل.</li>
-                                    <li>التسبب في خلل واضح ومخاطر صحية وأمنية في المحيط السكني.</li>
-                                </ul>
-                            </div>
-
-                            <!-- BDD -->
-                            <div class="bg-stone-50 rounded-lg p-3 border border-stone-200 active-recall-item">
-                                <h5 class="font-bold text-indigo-900 mb-1.5">ب. اضطراب تشوه الجسد (Body Dysmorphic Disorder)</h5>
-                                <p class="text-slate-600 mb-2"><strong>المفهوم:</strong> انشغال دائم وقهري بعيوب طفيفة أو متخيلة وغير مرئية للآخرين في المظهر الخارجي أو ملامح الوجه والجلد.</p>
-                                <p class="text-slate-700"><strong>المعايير التشخيصية:</strong></p>
-                                <ul class="list-disc list-inside text-[10px] text-slate-500 space-y-1 mt-1">
-                                    <li>الانشغال بعيب في المظهر الجسدي لا يراه الآخرون أو يرونه تافهاً.</li>
-                                    <li>سلوكيات قهرية متكررة (تفحص مستمر بالمرآة، محاولات تغطية العيب بالماكياج، قطف الجلد، ومقارنات عقلية مرهقة).</li>
-                                    <li>السعي المفرط لعمليات تجميلية متكررة دون الوصول للرضا الداخلي.</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Trauma and Stressor Disorders: PTSD & ASD -->
-                    <div class="bg-white rounded-xl border border-stone-200 p-4 shadow-xs">
-                        <div class="flex items-center gap-2 mb-3">
-                            <span class="w-1.5 h-3.5 bg-indigo-500 rounded-full"></span>
-                            <h4 class="font-bold text-xs text-slate-800">اضطرابات الكرب والصدمة النفسية</h4>
-                        </div>
-                        
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-[11px] active-recall-item">
-                            <!-- PTSD -->
-                            <div class="bg-rose-50/50 rounded-lg p-3 border border-rose-200">
-                                <div class="flex justify-between items-center mb-1.5">
-                                    <h5 class="font-bold text-rose-900">1. اضطراب كرب ما بعد الصدمة (PTSD)</h5>
-                                    <span class="text-[9px] font-bold text-rose-700 bg-rose-100 px-1 py-0.5 rounded">المدة: > شهر واحد</span>
-                                </div>
-                                <p class="text-slate-650 mb-2">ينشأ بعد التعرض المباشر أو مشاهدة حدث كارثي صادم مهدد بالوفاة أو الإصابة البالغة.</p>
-                                <p class="font-bold text-slate-700 text-[10px]">الأعراض الأربعة الرئيسية (DSM-5):</p>
-                                <ul class="list-decimal list-inside text-[10px] text-slate-600 space-y-1">
-                                    <li><strong>الاقتحام:</strong> ذكريات لا إرادية مؤلمة، فلاش باك متكرر للحدث.</li>
-                                    <li><strong>التجنب:</strong> الابتعاد القهري عن الأماكن والذكريات والأشخاص المرتبطين بالصدمة.</li>
-                                    <li><strong>التغير المزاجي والفكري:</strong> تراجع وتشويه الذاكرة، لوم الذات، وغياب المشاعر الإيجابية.</li>
-                                    <li><strong>الاستثارة:</strong> فرط اليقظة الدائم، سرعة الفزع، واضطرابات النوم الشديدة.</li>
-                                </ul>
-                            </div>
-
-                            <!-- ASD -->
-                            <div class="bg-amber-50/50 rounded-lg p-3 border border-amber-200">
-                                <div class="flex justify-between items-center mb-1.5">
-                                    <h5 class="font-bold text-amber-900">2. اضطراب الكرب الحاد (Acute Stress - ASD)</h5>
-                                    <span class="text-[9px] font-bold text-amber-700 bg-amber-100 px-1 py-0.5 rounded">المدة: 3 أيام إلى شهر</span>
-                                </div>
-                                <p class="text-slate-650 mb-2">يتشابه بشكل كامل في المعايير والأعراض مع الـ PTSD كأعراض الاقتحام والتجنب واليقظة والتوتر الشديد.</p>
-                                <p class="font-bold text-slate-700 text-[10px]">الفرق التشخيصي الحاسم في المدة:</p>
-                                <p class="text-[10px] text-slate-600 leading-relaxed bg-white p-2 rounded border border-amber-100">
-                                    تتراوح مدة أعراض الاضطراب الحاد من <span class="bg-amber-100 font-bold px-1 rounded">3 أيام كحد أدنى إلى شهر واحد كحد أقصى</span> بعد حدوث الصدمة فوراً. فإذا استمرت تلك الأعراض بعد اليوم الثلاثين، يتحول التشخيص تلقائياً لـ PTSD.
+                            <div>
+                                <h4 class="font-bold text-sm text-stone-900">س3: علل: ما أهمية استبعاد الأسباب العضوية وتعاطي المواد عند تشخيص اضطرابات القلق؟</h4>
+                                <p class="editorial-body-text text-stone-600 mt-1">
+                                    <strong>الجواب النموذجية:</strong> لضمان أن القلق يمثل <span class="recall-blank">اضطراباً نفسياً أولياً</span> وليس ناتجاً بشكل مباشر عن سبب عضوي أو كيميائي. فالعديد من الأمراض العضوية كفرط نشاط الغدة الدرقية، واضطرابات القلب والاعتلالات العصبية تسبب أعراضاً تحاكي القلق تماماً، كما أن تعاطي منشطات كالكافيين والأمفيتامينات، أو الانسحاب من الكحول يولد نوبات قلق وتوتر حادة يجب تمييزها تشخيصياً لضمان سلامة العلاج.
                                 </p>
                             </div>
                         </div>
                     </div>
-                `
-            },
-            'mood-dis': {
-                title: "اضطرابات المزاج (Mood Disorders) - تفصيل الفصل الخامس",
-                intro: "يعد الفصل الخامس محوراً أساسياً للامتحان النهائي. يستعرض هذا القسم الاكتئاب الجسيم، عسر المزاج، اضطراب تقلبات المزاج التخريبي للأطفال، دورية المزاج، وتفرقة ثنائي القطب بالكامل.",
-                content: `
-                    <!-- Mood Disorders Summary Map -->
-                    <div class="bg-white rounded-xl border border-stone-200 p-4 shadow-xs mb-4">
-                        <div class="flex items-center gap-2 mb-3">
-                            <span class="w-1.5 h-3.5 bg-amber-500 rounded-full"></span>
-                            <h4 class="font-bold text-xs text-slate-800">تصنيف الاضطرابات الاكتئابية في DSM-5 (جدول 5-1)</h4>
+                </article>
+            `,
+            'neuro-psycho': `
+                <article class="space-y-6">
+                    <h1 class="text-2xl sm:text-3xl font-extrabold text-stone-900 leading-tight">التشخيص الفارق العلمي بين العصاب والذهان</h1>
+                    <p class="text-sm text-stone-500">أهم 10 اختلافات رئيسية مصاغة بعبارات دقيقة من واقع الكتاب المترجم للامتحان</p>
+                    
+                    <hr class="border-stone-100 my-4">
+
+                    <p class="editorial-body-text text-stone-700">
+                        تعد التفرقة بين <span class="font-bold">العصاب (المرض النفسي)</span> و <span class="font-bold">الذهان (المرض العقلي)</span> حجر الأساس في تصنيف الأمراض النفسية. يتمحور الاختلاف الرئيسي حول "الاستبصار" والاتصال بالواقع الفعلي.
+                    </p>
+
+                    <div class="space-y-6 mt-6 active-recall-section">
+                        <!-- Diff 1 -->
+                        <div class="border-b border-stone-100 pb-4">
+                            <h4 class="font-bold text-xs text-stone-550">1. الاستبصار بالمرض (Insight)</h4>
+                            <p class="editorial-body-text text-stone-700 mt-1">
+                                <strong>العصاب:</strong> المريض <span class="recall-blank">مستبصر بحالته</span> ويعي جيداً أنه يعاني ويبحث عن علاج بنفسه. <br>
+                                <strong>الذهان:</strong> المريض <span class="recall-blank">فاقد تماماً للاستبصار</span>، ويرفض الاعتراف بمرضه ويرى تصرفاته طبيعية تماماً.
+                            </p>
                         </div>
-                        
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-[11px] active-recall-item">
-                            <!-- MDD -->
-                            <div class="p-3 bg-stone-50 rounded-lg border border-stone-200">
-                                <h5 class="font-bold text-amber-900 mb-1">الاضطراب الاكتئابي الرئيس (Major Depressive Disorder)</h5>
-                                <p class="text-slate-600">يتطلب ظهور <span class="bg-amber-100 font-bold px-1 rounded">5 أعراض على الأقل</span> (منها المزاج الحزين المستمر أو فقدان الشغف واللذة) طوال <span class="bg-amber-100 font-bold px-1 rounded">أسبوعين متتاليين على الأقل</span> مع تأثر وظيفي ملموس.</p>
-                            </div>
-
-                            <!-- Dysthymia -->
-                            <div class="p-3 bg-stone-50 rounded-lg border border-stone-200">
-                                <h5 class="font-bold text-amber-900 mb-1">الاضطراب الاكتئابي المزمن (Dysthymia - عسر المزاج)</h5>
-                                <p class="text-slate-600">حالة اكتئاب مستمرة ولكنها أقل حدة، تستمر في أغلب ساعات اليوم وأغلب الأيام لمدة لا تقل عن <span class="bg-amber-100 font-bold px-1 rounded">سنتين كاملتين</span> (سنة واحدة للأطفال والمراهقين).</p>
-                            </div>
-
-                            <!-- DMDD -->
-                            <div class="p-3 bg-stone-50 rounded-lg border border-stone-200">
-                                <h5 class="font-bold text-amber-900 mb-1">اضطراب تقلب المزاج التخريبي (DMDD) للأطفال</h5>
-                                <p class="text-slate-600">فئة جديدة للأطفال الذين يعانون من <span class="bg-amber-100 font-bold px-1 rounded">نوبات غضب تخريبية شديدة متكررة</span> وسلوك حاد في المنزل والشارع والمدرسة، تستمر طوال <span class="bg-amber-100 font-bold px-1 rounded">سنة أو أكثر</span>، ويشخص قبل سن 10 سنوات.</p>
-                            </div>
-
-                            <!-- Cyclothymia -->
-                            <div class="p-3 bg-stone-50 rounded-lg border border-stone-200">
-                                <h5 class="font-bold text-amber-900 mb-1">اضطراب دورية المزاج (Cyclothymic Disorder)</h5>
-                                <p class="text-slate-600">تقلبات مزاجية مستمرة لمدد طويلة من <span class="bg-amber-100 font-bold px-1 rounded">أعراض هوس خفيفة وأعراض اكتئاب خفيفة</span> لا ترقى لتشخيص النوبة الكاملة، وتستمر لمدة <span class="bg-amber-100 font-bold px-1 rounded">سنتين على الأقل</span>.</p>
-                            </div>
+                        <!-- Diff 2 -->
+                        <div class="border-b border-stone-100 pb-4">
+                            <h4 class="font-bold text-xs text-stone-550">2. الصلة بالواقع (Reality Contact)</h4>
+                            <p class="editorial-body-text text-stone-700 mt-1">
+                                <strong>العصاب:</strong> صلة المريض بالواقع <span class="recall-blank">سليمة ومحفوظة</span>؛ لا يعاني من انفصال أو هروب تخيلي. <br>
+                                <strong>الذهان:</strong> صلة المريض بالواقع <span class="recall-blank">منقطعة تماماً</span>؛ فهو يعيش في عالم يبنيه بنفسه بناءً على أوهامه.
+                            </p>
+                        </div>
+                        <!-- Diff 3 -->
+                        <div class="border-b border-stone-100 pb-4">
+                            <h4 class="font-bold text-xs text-stone-550">3. تماسك الشخصية</h4>
+                            <p class="editorial-body-text text-stone-700 mt-1">
+                                <strong>العصاب:</strong> تظل الشخصية <span class="recall-blank">متماسكة وجوانبها جزئية التأثر</span>. <br>
+                                <strong>الذهان:</strong> يحدث <span class="recall-blank">تفكك وتدهور كلي وشامل</span> في بنية الشخصية وسلوكها.
+                            </p>
+                        </div>
+                        <!-- Diff 4 -->
+                        <div class="border-b border-stone-100 pb-4">
+                            <h4 class="font-bold text-xs text-stone-550">4. الهلاوس والضلالات</h4>
+                            <p class="editorial-body-text text-stone-700 mt-1">
+                                <strong>العصاب:</strong> <span class="recall-blank">غائبة تماماً</span> في الحالات العصابية. <br>
+                                <strong>الذهان:</strong> <span class="recall-blank">أعراض جوهرية أساسية</span> (مثل الهلاوس السمعية، وضلالات العظمة أو الاضطهاد).
+                            </p>
+                        </div>
+                        <!-- Diff 5 -->
+                        <div class="border-b border-stone-100 pb-4">
+                            <h4 class="font-bold text-xs text-stone-550">5. السلوك والمظهر الخارجي</h4>
+                            <p class="editorial-body-text text-stone-700 mt-1">
+                                <strong>العصاب:</strong> سلوكه مألوف ومتوافق نسبياً مع الأعراف الاجتماعية. <br>
+                                <strong>الذهان:</strong> سلوكه <span class="recall-blank">شاذ وغريب ومثير للانتباه والذعر</span> أحياناً.
+                            </p>
+                        </div>
+                        <!-- Diff 6 -->
+                        <div class="border-b border-stone-100 pb-4">
+                            <h4 class="font-bold text-xs text-stone-550">6. الموقف من العلاج</h4>
+                            <p class="editorial-body-text text-stone-700 mt-1">
+                                <strong>العصاب:</strong> يبادر بطلب المساعدة والعلاج <span class="recall-blank">طواعية وبرغبته الكاملة</span>. <br>
+                                <strong>الذهان:</strong> يرفض العلاج ويعارضه بشدة، وغالباً ما يُحضر <span class="recall-blank">قسراً بواسطة أهله أو الشرطة</span>.
+                            </p>
+                        </div>
+                        <!-- Diff 7 -->
+                        <div class="border-b border-stone-100 pb-4">
+                            <h4 class="font-bold text-xs text-stone-550">7. التوافق الاجتماعي والمهني</h4>
+                            <p class="editorial-body-text text-stone-700 mt-1">
+                                <strong>العصاب:</strong> تأثر محدود؛ يمكنه الذهاب للعمل وإدارة شؤون أسرته مع وجود بعض المعاناة. <br>
+                                <strong>الذهان:</strong> تدهور حاد وعجز كامل يمنعه من الحفاظ على وظيفة أو علاقة طبيعية.
+                            </p>
+                        </div>
+                        <!-- Diff 8 -->
+                        <div class="border-b border-stone-100 pb-4">
+                            <h4 class="font-bold text-xs text-stone-550">8. المسؤولية الجنائية والقانونية</h4>
+                            <p class="editorial-body-text text-stone-700 mt-1">
+                                <strong>العصاب:</strong> <span class="recall-blank">مسؤول بالكامل قانونياً</span> عن أفعاله لسلامة عقله وإدراكه. <br>
+                                <strong>الذهان:</strong> <span class="recall-blank">غير مسؤول قانونياً</span> لغياب الأهلية والعقل والإرادة.
+                            </p>
+                        </div>
+                        <!-- Diff 9 -->
+                        <div class="border-b border-stone-100 pb-4">
+                            <h4 class="font-bold text-xs text-stone-550">9. لغة الكلام والتواصل</h4>
+                            <p class="editorial-body-text text-stone-700 mt-1">
+                                <strong>العصاب:</strong> حواره منطقي ومفهوم وسياق كلامه مترابط. <br>
+                                <strong>الذهان:</strong> كلامه غير مترابط، مفكك، وقد يتصف بـ <span class="recall-blank">سلطة الكلام (Word Salad)</span> الخالية من المعنى.
+                            </p>
+                        </div>
+                        <!-- Diff 10 -->
+                        <div class="border-b border-stone-100 pb-4">
+                            <h4 class="font-bold text-xs text-stone-550">10. الخطورة والعدوان</h4>
+                            <p class="editorial-body-text text-stone-700 mt-1">
+                                <strong>العصاب:</strong> غير عدواني غالباً، والعدوان لديه يتجه داخلياً على شكل تأنيب وندم. <br>
+                                <strong>الذهان:</strong> قد يمثل خطورة بالغة على نفسه أو على الآخرين مدفوعاً بأوامر هلاوسه أو ضلالاته الشكوكية.
+                            </p>
                         </div>
                     </div>
+                </article>
+            `,
+            'anxiety': `
+                <article class="space-y-6">
+                    <h1 class="text-2xl sm:text-3xl font-extrabold text-stone-900 leading-tight">اضطراب القلق العام (GAD)</h1>
+                    <p class="text-sm text-stone-500">المعايير التشخيصية الدقيقة والآليات المسببة للمرض طبقاً لـ DSM-5</p>
+                    
+                    <hr class="border-stone-100 my-4">
 
-                    <!-- Bipolar Radar Visual Representation -->
-                    <div class="bg-white rounded-xl border border-stone-200 p-4 shadow-xs mb-4">
-                        <h4 class="font-bold text-xs text-slate-800 mb-2">تحليل طيف ثنائي القطب واضطراب دورية المزاج (DSM-5)</h4>
-                        <div class="chart-container">
-                            <canvas id="bipolarComparisonChart"></canvas>
-                        </div>
-                    </div>
-
-                    <!-- PMDD & Scientific Facts -->
-                    <div class="bg-white rounded-xl border border-stone-200 p-4 shadow-xs">
-                        <h4 class="font-bold text-xs text-slate-800 mb-2">الاضطراب المزعج سابق الطمث (PMDD)</h4>
-                        <p class="text-[11px] text-slate-600 leading-relaxed active-recall-item">
-                            أصبح تشخيصاً رسمياً ومستقلاً في DSM-5؛ يشترط ظهور <span class="bg-amber-100 font-bold px-1 rounded">5 أعراض على الأقل</span> تظهر في الأسبوع الأخير قبل الدورة الشهرية، وتبدأ في التحسن والتلاشي التدريجي خلال أيام من بدئها، مما يتسبب في خلل وتدهور وظيفي واجتماعي ملموس للمرأة.
+                    <div class="bg-stone-50 p-5 rounded-lg border border-stone-150">
+                        <h3 class="font-bold text-xs text-stone-500 uppercase tracking-wider">مفهوم الاضطراب</h3>
+                        <p class="editorial-body-text text-stone-700 mt-2">
+                            يتصف اضطراب القلق العام بقلق وتوجس مفرط مستمر يصعب على الفرد السيطرة عليه، ويمتد ليشمل نواحي حياة الفرد المختلفة كالصحة، المال، العمل والأسرة بغير مبرر واقعي.
                         </p>
                     </div>
-                `
-            },
-            'somatic-diss': {
-                title: "الاضطرابات الانفصالية والاضطرابات جسدية الشكل (الفصل 8)",
-                intro: "الفصل الثامن يتناول الحالات التي تنقسم لشكاوى جسدية خالية من المبرر التشريحي العصبي، أو تفكك وانفصال في الشخصية والوعي استجابة للصدمات النفسية العميقة.",
-                content: `
-                    <!-- Somatic Symptom Disorders -->
-                    <div class="bg-white rounded-xl border border-stone-200 p-4 shadow-xs mb-4">
-                        <div class="flex items-center gap-2 mb-3">
-                            <span class="w-1.5 h-3.5 bg-violet-500 rounded-full"></span>
-                            <h4 class="font-bold text-xs text-slate-800">أولاً: اضطرابات الأعراض الجسدية (Somatic)</h4>
+
+                    <h2 class="text-xl font-bold text-stone-900 mt-6">المعايير التشخيصية لـ GAD:</h2>
+                    
+                    <div class="space-y-4 mt-4 active-recall-section">
+                        <div class="p-4 bg-white rounded-lg border border-stone-150">
+                            <h4 class="font-bold text-xs text-stone-850">المعيار الأول: شرط المدة الزمنية</h4>
+                            <p class="editorial-body-text text-stone-600 mt-1">
+                                قلق مفرط يحدث في أغلب الأيام لمدة لا تقل عن <span class="recall-blank">6 أشهر</span> حول عدد من الأحداث اليومية والأنشطة.
+                            </p>
                         </div>
-                        
-                        <div class="space-y-3 text-[11px] text-slate-700 active-recall-item">
-                            <div class="p-3 bg-stone-50 rounded border border-stone-200">
-                                <strong class="text-violet-900 block mb-1">1. اضطراب الأعراض الجسدية (Somatic Symptom Disorder):</strong>
-                                وجود أعراض جسدية مؤلمة حقيقية (كالآلام المستمرة أو الإعياء البدني)، ترافقها <span class="bg-amber-100 font-bold px-1 rounded">أفكار ومخاوف مفرطة ومقلقة للغاية وسلوكيات تستهلك طاقة ووقت المريض</span> بشكل لا يتناسب مع حجم الحالة الطبية الفعلي.
-                            </div>
 
-                            <div class="p-3 bg-stone-50 rounded border border-stone-200">
-                                <strong class="text-violet-900 block mb-1">2. اضطراب قلق المرض (Illness Anxiety Disorder):</strong>
-                                الانشغال الدائم والوسواسي والخوف المفرط من <span class="bg-amber-100 font-bold px-1 rounded">الإصابة بمرض خطير وقاتل</span> (كالأورام والسرطانات)، مع غياب شبه تام لأي أعراض جسدية حقيقية. التميز هنا هو الخوف والفكرة وليس الشكوى البدنية.
-                            </div>
+                        <div class="p-4 bg-white rounded-lg border border-stone-150">
+                            <h4 class="font-bold text-xs text-stone-850">المعيار الثاني: صعوبة السيطرة</h4>
+                            <p class="editorial-body-text text-stone-600 mt-1">
+                                يجد الشخص <span class="recall-blank">صعوبة بالغة في التحكم</span> والسيطرة على هذا القلق وتوجيه انتباهه بعيداً عنه.
+                            </p>
+                        </div>
 
-                            <div class="p-3 bg-stone-50 rounded border border-stone-200">
-                                <strong class="text-violet-900 block mb-1">3. الاضطراب التحويلي (Conversion Disorder):</strong>
-                                الفقدان المفاجئ <span class="bg-rose-100 text-rose-900 font-bold px-1 rounded">للوظائف العصبية الحسية أو الحركية</span> (مثل شلل هستيري مفاجئ بالأطراف، كف البصر، الصمم التام، أو النوبات الهستيرية الكبرى) مع غياب أي مبرر فسيولوجي أو تشريحي عصبي، تظهر كآلية لا واعية تابعة لصدمة نفسية مفاجئة.
-                            </div>
+                        <div class="p-4 bg-white rounded-lg border border-stone-150">
+                            <h4 class="font-bold text-xs text-stone-850">المعيار الثالث: الأعراض المصاحبة (الأعراض الستة)</h4>
+                            <p class="editorial-body-text text-stone-600 mt-1 mb-2">
+                                يجب أن يترافق القلق مع ظهور <span class="recall-blank">3 أعراض أو أكثر</span> من الأعراض الستة التالية في أغلب الأوقات (يكفي عرض واحد للأطفال):
+                            </p>
+                            <ul class="list-decimal list-inside editorial-body-text text-stone-500 space-y-1.5 pr-2">
+                                <li>التململ والشعور بالتوتر الداخلي أو الوقوف على الحافة النفسية.</li>
+                                <li>سهولة الشعور بالتعب والإعياء الجسدي السريع.</li>
+                                <li>صعوبة التركيز أو فراغ العقل.</li>
+                                <li>الاستثارة وسرعة الانفعال والغضب.</li>
+                                <li><strong>توتر العضلات الجسدي المستمر</strong> (معيار فارق مميز لـ GAD).</li>
+                                <li>اضطرابات النوم (صعوبة البدء، تقطع النوم، الاستيقاظ غير المريح).</li>
+                            </ul>
+                        </div>
+
+                        <div class="p-4 bg-white rounded-lg border border-stone-150">
+                            <h4 class="font-bold text-xs text-stone-850">المعيار الرابع: الخلل الوظيفي</h4>
+                            <p class="editorial-body-text text-stone-600 mt-1">
+                                تسبب الأعراض ضيقاً ذاتياً أو خللاً واضحاً في المجالات الاجتماعية، المهنية، أو الدراسية.
+                            </p>
+                        </div>
+
+                        <div class="p-4 bg-amber-50 rounded-lg border border-amber-150 text-amber-900">
+                            <h4 class="font-bold text-xs text-amber-950">المعيار الخامس: استبعاد الأسباب العضوية والمواد</h4>
+                            <p class="editorial-body-text text-amber-900 mt-1">
+                                ألا يعود الاضطراب لتأثير فسيولوجي مباشر <span class="font-bold">لمادة معينة (مثل مخدر أو عقار طبي)</span> أو <span class="font-bold">حالة طبية عامة (مثل فرط نشاط الغدة الدرقية أو اعتلالات القلب)</span>.
+                            </p>
+                        </div>
+                    </div>
+
+                    <h2 class="text-xl font-bold text-stone-900 mt-6">الأسباب والخيارات العلاجية:</h2>
+                    <div class="space-y-4 text-xs mt-3">
+                        <div class="p-5 bg-white rounded-lg border border-stone-150">
+                            <h4 class="font-bold text-stone-800 border-b pb-1.5 mb-2">الأبعاد السببية لـ GAD</h4>
+                            <p class="editorial-body-text text-stone-600 mb-2">
+                                <strong>بيولوجياً:</strong> خلل في نشاط النواقل العصبية المثبطة مثل حمض <span class="font-bold">GABA</span>، وزيادة استجابة اللوزة الدماغية (Amygdala) لمثيرات القلق.
+                            </p>
+                            <p class="editorial-body-text text-stone-600">
+                                <strong>معرفياً:</strong> التحيز الانتباهي نحو مصادر التهديد، والاعتقاد الخاطئ بأن القلق يحمي من وقوع الكوارث الحقيقية.
+                            </p>
+                        </div>
+                        <div class="p-5 bg-white rounded-lg border border-stone-150">
+                            <h4 class="font-bold text-stone-800 border-b pb-1.5 mb-2">النهج العلاجي الفعال</h4>
+                            <p class="editorial-body-text text-stone-600 mb-2">
+                                <strong>العلاج المعرفي السلوكي (CBT):</strong> تدريبات الاسترخاء، تحدي الأفكار الكارثية، والتعرض للمواقف المقلقة لمنع سلوك البحث عن الأمان.
+                            </p>
+                            <p class="editorial-body-text text-stone-600">
+                                <strong>العلاج الدوائي:</strong> مضادات الاكتئاب (SSRIs & SNRIs)، واستبعاد المهدئات قصيرة الأمد لتجنب مخاطر الإدمان.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+            `,
+            'ocd-trauma': `
+                <article class="space-y-6">
+                    <h1 class="text-2xl sm:text-3xl font-extrabold text-stone-900 leading-tight">طيف الوسواس القهري واضطرابات كرب الصدمة</h1>
+                    <p class="text-sm text-stone-500">معايير تشخيص الاكتناز وتشوه الجسد، والتفرقة الزمنية الدقيقة بين PTSD و ASD</p>
+                    
+                    <hr class="border-stone-100 my-4">
+
+                    <h2 class="text-xl font-bold text-stone-900">أولاً: طيف الوسواس القهري (الاضطرابات المرتبطة)</h2>
+                    
+                    <div class="space-y-4 mt-4 active-recall-section">
+                        <!-- Hoarding -->
+                        <div class="p-5 bg-white rounded-lg border border-stone-150">
+                            <h3 class="font-bold text-sm text-stone-850 border-b pb-1.5 mb-2">1. اضطراب الاكتناز (Hoarding Disorder)</h3>
+                            <p class="editorial-body-text text-stone-600 mb-2">
+                                <strong>التعريف:</strong> صعوبة مستمرة في التخلص من المقتنيات أو التفريط بها بغض النظر عن انعدام قيمتها المادية، مدفوعة بارتباط عاطفي شديد وضيق عند التخلص منها.
+                            </p>
+                            <p class="editorial-body-text text-stone-700 font-bold">المعايير التشخيصية طبقاً لـ DSM-5:</p>
+                            <ul class="list-disc list-inside editorial-body-text text-stone-500 mt-1 space-y-1.5">
+                                <li>صعوبة مستمرة في رمي الأشياء أو وهبها للآخرين.</li>
+                                <li>تراكم المقتنيات لدرجة <span class="recall-blank">سد الغرف ومناطق المعيشة</span> ومنع استخدامها المعتاد.</li>
+                                <li>التسبب في خلل واضح لسلامة وأمن الفرد والأسرة.</li>
+                            </ul>
+                        </div>
+
+                        <!-- BDD -->
+                        <div class="p-5 bg-white rounded-lg border border-stone-150">
+                            <h3 class="font-bold text-sm text-stone-850 border-b pb-1.5 mb-2">2. اضطراب تشوه الجسد (Body Dysmorphic Disorder)</h3>
+                            <p class="editorial-body-text text-stone-600 mb-2">
+                                <strong>التعريف:</strong> الانشغال القهري بعيب أو عيوب غير ملحوظة للآخرين في المظهر الخارجي أو ملامح الوجه والجلد، مما يدفع بسلوكيات إجبارية.
+                            </p>
+                            <p class="editorial-body-text text-stone-700 font-bold">المعايير التشخيصية طبقاً لـ DSM-5:</p>
+                            <ul class="list-disc list-inside editorial-body-text text-stone-500 mt-1 space-y-1.5">
+                                <li>انشغال دائم بعيب شكلي طفيف أو وهمي لا يراه المحيطون.</li>
+                                <li>القيام بسلوكيات متكررة (تفحص دائم في المرآة، قطف الجلد، أو مقارنات عقلية مرهقة مع الآخرين).</li>
+                                <li>السعي اللانهائي لعمليات التجميل دون رضا ذاتي.</li>
+                            </ul>
                         </div>
                     </div>
 
-                    <!-- Dissociative Disorders -->
-                    <div class="bg-white rounded-xl border border-stone-200 p-4 shadow-xs">
-                        <div class="flex items-center gap-2 mb-3">
-                            <span class="w-1.5 h-3.5 bg-violet-500 rounded-full"></span>
-                            <h4 class="font-bold text-xs text-slate-800">ثانياً: الاضطرابات الانفصالية (Dissociative)</h4>
+                    <h2 class="text-xl font-bold text-stone-900 mt-8">ثانياً: اضطرابات الصدمة والكرب (التشخيص الفارق الزمني)</h2>
+                    <p class="text-xs text-stone-500">يتشارك اضطراب كرب ما بعد الصدمة واضطراب الكرب الحاد في نفس المظاهر السريرية للأعراض، ولكن العامل الزمني هو الفيصل التشخيصي الحاسم في الامتحانات.</p>
+
+                    <div class="space-y-4 mt-4 active-recall-section">
+                        <!-- PTSD -->
+                        <div class="p-5 bg-white rounded-lg border border-stone-150">
+                            <div class="flex justify-between items-center border-b pb-1.5 mb-2">
+                                <h3 class="font-bold text-sm text-stone-850">1. اضطراب كرب ما بعد الصدمة (PTSD)</h3>
+                                <span class="bg-stone-100 text-stone-800 px-2 py-0.5 rounded font-bold text-[10px]">المدة: أكثر من شهر</span>
+                            </div>
+                            <p class="editorial-body-text text-stone-600 mb-2">
+                                ينشأ رداً على التعرض لحدث كارثي صادم مهدد للحياة والموت الفعلي بشكل مباشر أو غير مباشر.
+                            </p>
+                            <p class="editorial-body-text text-stone-700 font-bold">الأعراض الأربعة الأساسية:</p>
+                            <ol class="list-decimal list-inside editorial-body-text text-stone-500 space-y-1.5 mt-1">
+                                <li><strong>الاقتحام:</strong> ذكريات وكوابيس لا إرادية وفلاش باك.</li>
+                                <li><strong>التجنب:</strong> الابتعاد عن الذكريات والبيئات المرتبطة بالحدث.</li>
+                                <li><strong>التغيرات الإدراكية المزاجية:</strong> لوم الذات غير الواقعي، غياب البهجة.</li>
+                                <li><strong>الاستثارة واليقظة:</strong> سرعة الفزع، اضطرابات شديدة بالنوم والتركيز.</li>
+                            </ol>
                         </div>
-                        
-                        <div class="space-y-3 text-[11px] text-slate-700 active-recall-item">
-                            <div class="p-3 bg-stone-50 rounded border border-stone-200">
-                                <strong class="text-violet-900 block mb-1">1. فقدان الذاكرة الانفصالي (Dissociative Amnesia):</strong>
-                                العجز الفجائي والمفاجئ عن تذكر معلومات شخصية بالغة الأهمية ترتبط بهوية الفرد أو بالحدث الصادم نفسه. قد يرافقه <span class="bg-amber-100 font-bold px-1 rounded">"الفرار الانفصالي" (Fugue)</span> وهو هروب المريض الفجائي لبلد بعيد، نسيان هويته القديمة والبدء بهوية وحياة جديدة بالكامل.
-                            </div>
 
-                            <div class="p-3 bg-stone-50 rounded border border-stone-200">
-                                <strong class="text-violet-900 block mb-1">2. اضطراب تبدد الشخصية أو الواقع (Depersonalization/Derealization):</strong>
-                                مشاعر متكررة تجعل الفرد يشعر <span class="bg-amber-100 font-bold px-1 rounded">بالغربة والتباعد التام عن جسده وأفكاره</span> وكأنه يراقب نفسه من الخارج، أو يشعر بالغربة والتبدد تجاه المحيط الخارجي وكأن العالم باهت أو غير حقيقي أو مسرحي.
+                        <!-- ASD -->
+                        <div class="p-5 bg-white rounded-lg border border-stone-150">
+                            <div class="flex justify-between items-center border-b pb-1.5 mb-2">
+                                <h3 class="font-bold text-sm text-stone-850">2. اضطراب الكرب الحاد (Acute Stress - ASD)</h3>
+                                <span class="bg-yellow-50 text-yellow-850 px-2 py-0.5 rounded font-bold text-[10px]">المدة: 3 أيام إلى شهر</span>
                             </div>
-
-                            <div class="p-3 bg-stone-50 rounded border border-stone-200">
-                                <strong class="text-violet-900 block mb-1">3. اضطراب الهوية الانفصالية (DID - تعدد الشخصيات):</strong>
-                                سيطرة وتناوب <span class="bg-rose-100 text-rose-900 font-bold px-1 rounded">شخصيتين مستقلتين أو أكثر</span> على سلوك وجسد المريض، مع وجود فترات من الفقدان المتكرر للذاكرة اليومية والوقائع العادية لكل شخصية، وعادة ما ينشأ نتيجة لتعرض المريض لإيذاء بدني أو جنسي شديد وعنيف في الطفولة المبكرة.
+                            <p class="editorial-body-text text-stone-600 mb-2">
+                                يضم نفس أعراض الصدمة من اقتحام وتجنب وتغيرات مزاجية واستثارة وقلق شديد عقب الحدث الصادم مباشرة.
+                            </p>
+                            <p class="editorial-body-text text-stone-700 font-bold">المعيار الزمني الحاسم:</p>
+                            <div class="bg-yellow-50/50 p-3 rounded border border-yellow-150 text-stone-650 mt-1.5 editorial-body-text">
+                                تتراوح مدة أعراض الاضطراب من <span class="recall-blank">3 أيام كحد أدنى إلى شهر واحد كحد أقصى</span> بعد الصدمة مباشرة. إذا استمرت الأعراض بعد اليوم الثلاثين، <span class="recall-blank">يتحول التشخيص فوراً إلى PTSD</span>.
                             </div>
                         </div>
                     </div>
-                `
-            }
+                </article>
+            `,
+            'mood': `
+                <article class="space-y-6">
+                    <h1 class="text-2xl sm:text-3xl font-extrabold text-stone-900 leading-tight">اضطرابات المزاج (Mood Disorders)</h1>
+                    <p class="text-sm text-stone-500">مقارنة الطيف الاكتئابي وثنائي القطب ومعايير DSM-5 الكاملة للاستعداد للامتحان</p>
+                    
+                    <hr class="border-stone-100 my-4">
+
+                    <h2 class="text-xl font-bold text-stone-900">أولاً: مقارنة الاضطرابات الاكتئابية (جدول 5-1)</h2>
+                    
+                    <div class="space-y-4 mt-4 active-recall-section">
+                        <!-- MDD -->
+                        <div class="p-5 bg-white rounded-lg border border-stone-150">
+                            <div class="flex justify-between items-center mb-1.5">
+                                <h3 class="font-bold text-sm text-stone-850">1. الاضطراب الاكتئابي الرئيس (Major Depressive Disorder)</h3>
+                                <span class="text-[10px] font-bold text-stone-500 bg-stone-100 px-1.5 py-0.5 rounded">نوبة عارضة</span>
+                            </div>
+                            <p class="editorial-body-text text-stone-600">
+                                يتطلب وجود <span class="recall-blank">5 أعراض أو أكثر</span> طوال <span class="recall-blank">أسبوعين على الأقل</span>، على أن تشمل حتماً عرضين أساسيين هما المزاج المكتئب أو فقدان اللذة والشغف، مع غياب كامل لأي أعراض هوس.
+                            </p>
+                        </div>
+
+                        <!-- Dysthymia -->
+                        <div class="p-5 bg-white rounded-lg border border-stone-150">
+                            <div class="flex justify-between items-center mb-1.5">
+                                <h3 class="font-bold text-sm text-stone-850">2. الاضطراب الاكتئابي المزمن (عسر المزاج - Dysthymia)</h3>
+                                <span class="text-[10px] font-bold text-stone-500 bg-stone-100 px-1.5 py-0.5 rounded">مزمن ومستمر</span>
+                            </div>
+                            <p class="editorial-body-text text-stone-600">
+                                حالة اكتئابية أخف حدة من MDD ولكنها مزمنة ومستمرة في أغلب ساعات اليوم وأغلب الأيام لمدة لا تقل عن <span class="recall-blank">سنتين متتاليتين</span> (سنة واحدة للأطفال والمراهقين).
+                            </p>
+                        </div>
+
+                        <!-- DMDD -->
+                        <div class="p-5 bg-white rounded-lg border border-stone-150">
+                            <div class="flex justify-between items-center mb-1.5">
+                                <h3 class="font-bold text-sm text-stone-850">3. اضطراب تقلب المزاج التخريبي للأطفال (DMDD)</h3>
+                                <span class="text-[10px] font-bold text-stone-500 bg-stone-100 px-1.5 py-0.5 rounded">يُشخص قبل سن 10 سنوات</span>
+                            </div>
+                            <p class="editorial-body-text text-stone-600">
+                                فئة استحدثت لمنع الإفراط في تشخيص الأطفال بمرض ثنائي القطب. تشمل <span class="recall-blank">نوبات غضب وتخريب لفظية وسلوكية حادة متكررة</span> طوال <span class="recall-blank">سنة أو أكثر</span> وتظهر في بيئتين مختلفتين على الأقل.
+                            </p>
+                        </div>
+
+                        <!-- Cyclothymia -->
+                        <div class="p-5 bg-white rounded-lg border border-stone-150">
+                            <div class="flex justify-between items-center mb-1.5">
+                                <h3 class="font-bold text-sm text-stone-850">4. اضطراب دورية المزاج (Cyclothymic Disorder)</h3>
+                                <span class="text-[10px] font-bold text-stone-500 bg-stone-100 px-1.5 py-0.5 rounded">تقلبات خفيفة مزمنة</span>
+                            </div>
+                            <p class="editorial-body-text text-stone-600">
+                                تقلبات مستمرة لمدد طويلة من <span class="recall-blank">أعراض هوس خفيفة وأعراض اكتئاب خفيفة</span> لا ترقى لتشخيص النوبة الكاملة، وتستمر لمدة <span class="recall-blank">سنتين على الأقل</span> دون انقطاع يتجاوز شهرين.
+                            </p>
+                        </div>
+                    </div>
+
+                    <h2 class="text-xl font-bold text-stone-900 mt-8">ثانياً: الاضطراب المزعج سابق الطمث (PMDD)</h2>
+                    <p class="editorial-body-text text-stone-700 bg-white p-5 rounded-lg border border-stone-150 active-recall-section">
+                        أصبح تشخيصاً رسمياً مستقلاً في DSM-5؛ يتطلب ظهور <span class="recall-blank">5 أعراض على الأقل</span> في الأسبوع الأخير الذي يسبق بدء الطمث، وتبدأ في التحسن السريع خلال أيام من بدئه، وتسبب خللاً وتدهوراً وظيفياً واجتماعياً واضحاً للمرأة.
+                    </p>
+                </article>
+            `,
+            'somatic-diss': `
+                <article class="space-y-6">
+                    <h1 class="text-2xl sm:text-3xl font-extrabold text-stone-900 leading-tight">الاضطرابات الانفصالية والاضطرابات جسدية الشكل</h1>
+                    <p class="text-sm text-stone-500">تفاصيل الفصل الثامن - التفرقة بين الشكاوى الجسدية الخالية من المبرر وحالات فقدان الذاكرة والفرار الانفصالي</p>
+                    
+                    <hr class="border-stone-100 my-4">
+
+                    <h2 class="text-xl font-bold text-stone-900">أولاً: اضطرابات الأعراض الجسدية (Somatic Symptoms)</h2>
+                    <p class="text-xs text-stone-500">ظهور شكاوى جسدية مؤلمة يعجز الطب العضوي عن إيجاد سبب مادي أو فسيولوجي مبرر لها، ويعبر من خلالها المريض عن معاناته النفسية بشكل لا واعي.</p>
+
+                    <div class="space-y-4 mt-4 active-recall-section">
+                        <!-- Somatic Symptom -->
+                        <div class="p-5 bg-white rounded-lg border border-stone-150">
+                            <h3 class="font-bold text-sm text-stone-850 mb-1">1. اضطراب الأعراض الجسدية (Somatic Symptom Disorder)</h3>
+                            <p class="editorial-body-text text-stone-600 mt-1">
+                                وجود أعراض جسدية حقيقية مؤلمة (مثل آلام المفاصل المزمنة)، ترافقها <span class="recall-blank">أفكار مفرطة ومقلقة وسلوكيات مستهلكة للوقت والطاقة</span> بشكل لا يتناسب نهائياً مع طبيعة المرض أو الفحوصات الطبية.
+                            </p>
+                        </div>
+
+                        <!-- Illness Anxiety -->
+                        <div class="p-5 bg-white rounded-lg border border-stone-150">
+                            <h3 class="font-bold text-sm text-stone-850 mb-1">2. اضطراب قلق المرض (Illness Anxiety Disorder)</h3>
+                            <p class="editorial-body-text text-stone-600 mt-1">
+                                الانشغال الدائم والتوجس والوسواس الشديد من <span class="recall-blank">الإصابة بمرض خطير وقاتل</span> (كالأورام والسرطانات)، مع غياب شبه كامل لأي أعراض جسدية فعلية. التركيز الأساسي هنا يكون على الفكرة والمخاوف وليس على الشكوى البدنية.
+                            </p>
+                        </div>
+
+                        <!-- Conversion -->
+                        <div class="p-5 bg-white rounded-lg border border-stone-150">
+                            <h3 class="font-bold text-sm text-stone-850 mb-1">3. الاضطراب التحويلي (Conversion Disorder)</h3>
+                            <p class="editorial-body-text text-stone-600 mt-1">
+                                فقدان أو تدهور مفاجئ في <span class="recall-blank">الوظائف العصبية الحسية أو الحركية</span> (مثل شلل ذراعي هستيري فجائي، كف البصر الكامل، الخرس، أو نوبات الصرع الكاذب) دون أي تفسير فسيولوجي أو عصبي طبي. يظهر رداً على صدمة أو ضغط نفسي كآلية دفاعية لحل الصراع الداخلي.
+                            </p>
+                        </div>
+                    </div>
+
+                    <h2 class="text-xl font-bold text-stone-900 mt-8">ثانياً: الاضطرابات الانفصالية (Dissociative Disorders)</h2>
+                    <p class="text-xs text-stone-500">حالات يحدث فيها تفكك أو انفصال مفاجئ في الوعي، الذاكرة، أو الهوية الشخصية للفرد استجابة لضغط أو صدمة بالغة لإنقاذ العقل من الانهيار.</p>
+
+                    <div class="space-y-4 mt-4 active-recall-section">
+                        <!-- Amnesia -->
+                        <div class="p-5 bg-white rounded-lg border border-stone-150">
+                            <h3 class="font-bold text-sm text-stone-850 mb-1">1. فقدان الذاكرة الانفصالي (Dissociative Amnesia)</h3>
+                            <p class="editorial-body-text text-stone-600 mt-1">
+                                عجز فجائي عن تذكر معلومات شخصية مصيرية ترتبط بالذات أو الحدث الصادم، وقد يترافق معه <span class="recall-blank">الفرار الانفصالي (Fugue)</span> حيث يهرب المريض فجأة لمدينة أخرى، وينسى هويته وتاريخه القديم ويبدأ حياة وهوية جديدة تماماً.
+                            </p>
+                        </div>
+
+                        <!-- Depersonalization -->
+                        <div class="p-5 bg-white rounded-lg border border-stone-150">
+                            <h3 class="font-bold text-sm text-stone-850 mb-1">2. اضطراب تبدد الشخصية أو الواقع (Depersonalization/Derealization)</h3>
+                            <p class="editorial-body-text text-stone-600 mt-1">
+                                مشاعر دورية متكررة تجعل المريض يشعر <span class="recall-blank">بالانفصال والغربة الكاملة عن جسده وأفكاره</span> وكأنه مراقب خارجي لفيلم، أو يشعر بالغربة والتبدد تجاه المحيط الخارجي وكأن العالم باهت أو باهت وغير حقيقي.
+                            </p>
+                        </div>
+
+                        <!-- DID -->
+                        <div class="p-5 bg-white rounded-lg border border-stone-150">
+                            <h3 class="font-bold text-sm text-stone-850 mb-1">3. اضطراب الهوية الانفصالية (DID)</h3>
+                            <p class="editorial-body-text text-stone-600 mt-1">
+                                تعدد الشخصيات؛ سيطرة وتناوب <span class="recall-blank">شخصيتين مستقلتين أو أكثر</span> على سلوك المريض ووعيه، لكل منها هويتها وسلوكها وتفضيلاتها الخاصة، مع وجود فترات متكررة من فقدان الذاكرة للأحداث اليومية العادية. ويرتبط غالباً بصدمات الطفولة العنيفة.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+            `
         };
 
-        let activeCharts = [];
+        let currentActiveTab = 'overview';
+        let globalRecallEnabled = false;
 
-        function destroyCharts() {
-            activeCharts.forEach(chart => chart.destroy());
-            activeCharts = [];
+        function switchTab(tabId) {
+            currentActiveTab = tabId;
+            
+            // Highlight active tab button
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('text-stone-900', 'border-b-2', 'border-stone-900');
+                btn.classList.add('text-stone-500');
+            });
+            const activeBtn = document.getElementById(`tab-${tabId}`);
+            if (activeBtn) {
+                activeBtn.classList.add('text-stone-900', 'border-b-2', 'border-stone-900');
+                activeBtn.classList.remove('text-stone-500');
+            }
+
+            // Inject content
+            const contentContainer = document.getElementById('tab-content');
+            contentContainer.innerHTML = contentData[tabId];
+
+            // Re-apply recall state if enabled
+            applyRecallStateToDOM();
+            
+            // Scroll to top smoothly
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // Active Recall Switcher
-        let activeRecallEnabled = false;
-
-        function toggleActiveRecallMode() {
-            activeRecallEnabled = !activeRecallEnabled;
-            const btn = document.getElementById('toggle-recall-btn');
-            const btnText = document.getElementById('recall-btn-text');
+        function toggleGlobalRecall() {
+            globalRecallEnabled = !globalRecallEnabled;
+            const btn = document.getElementById('recall-toggle-btn');
+            const label = document.getElementById('recall-btn-label');
             
-            if (activeRecallEnabled) {
-                btn.classList.remove('bg-amber-100', 'text-amber-900', 'border-amber-300');
-                btn.classList.add('bg-rose-600', 'text-white', 'border-rose-700');
-                btnText.innerText = "تعطيل وضع الحفظ التفاعلي";
-                applyActiveRecallStyles();
+            if (globalRecallEnabled) {
+                btn.classList.remove('bg-stone-900', 'border-stone-800');
+                btn.classList.add('bg-amber-500', 'text-stone-900', 'border-amber-500');
+                label.innerText = "إيقاف التسميع الذاتي";
             } else {
-                btn.classList.remove('bg-rose-600', 'text-white', 'border-rose-700');
-                btn.classList.add('bg-amber-100', 'text-amber-900', 'border-amber-300');
-                btnText.innerText = "تفعيل وضع الحفظ التفاعلي";
-                removeActiveRecallStyles();
-            }
-        }
-
-        function applyActiveRecallStyles() {
-            const items = document.querySelectorAll('.active-recall-item span, .active-recall-item strong, .active-recall-item li');
-            items.forEach(el => {
-                el.classList.add('active-recall-hidden');
-                el.title = "اضغط لكشف المعلومة المخفية";
-                el.onclick = function(e) {
-                    e.stopPropagation();
-                    this.classList.toggle('active-recall-revealed');
-                };
-            });
-        }
-
-        function removeActiveRecallStyles() {
-            const items = document.querySelectorAll('.active-recall-item span, .active-recall-item strong, .active-recall-item li');
-            items.forEach(el => {
-                el.classList.remove('active-recall-hidden', 'active-recall-revealed');
-                el.onclick = null;
-            });
-        }
-
-        // Section Loading Router
-        function loadSection(sectionId) {
-            // Desk nav update
-            document.querySelectorAll('#desktop-menu .nav-link').forEach(btn => {
-                btn.classList.remove('active');
-                if (btn.getAttribute('onclick').includes(sectionId)) {
-                    btn.classList.add('active');
-                }
-            });
-
-            // Mobile nav update
-            document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
-                btn.classList.remove('mobile-nav-active');
-                if (btn.getAttribute('onclick').includes(sectionId)) {
-                    btn.classList.add('mobile-nav-active');
-                }
-            });
-
-            const content = appData[sectionId];
-            const mainEl = document.getElementById('main-content');
-            
-            destroyCharts();
-
-            let html = `
-                <div class="fade-in flex flex-col gap-4">
-                    <div class="bg-white p-4 rounded-xl border border-stone-200 shadow-xs">
-                        <h2 class="text-base font-extrabold text-slate-900 mb-1">${content.title}</h2>
-                        <p class="text-xs text-slate-500 leading-relaxed border-r-2 border-slate-900 pr-2">${content.intro}</p>
-                    </div>
-                    ${content.content}
-                </div>
-            `;
-            
-            mainEl.innerHTML = html;
-
-            if (activeRecallEnabled) {
-                setTimeout(applyActiveRecallStyles, 10);
+                btn.classList.remove('bg-amber-500', 'text-stone-900', 'border-amber-500');
+                btn.classList.add('bg-stone-900', 'text-white', 'border-stone-800');
+                label.innerText = "تفعيل التسميع الذاتي (إخفاء الإجابات)";
             }
 
-            // Charts initialization
-            setTimeout(() => {
-                if (sectionId === 'intro') initTimelineChart();
-                if (sectionId === 'mood-dis') initMoodComparisonChart();
-            }, 50);
+            applyRecallStateToDOM();
         }
 
-        // Search engine filter (instant highlighting)
-        function performSearch() {
-            const query = document.getElementById('search-input').value.toLowerCase();
-            const navButtons = document.querySelectorAll('#desktop-menu li');
-            
-            navButtons.forEach(li => {
-                const text = li.innerText.toLowerCase();
-                if (text.includes(query)) {
-                    li.style.display = 'block';
+        function applyRecallStateToDOM() {
+            const blanks = document.querySelectorAll('.recall-blank');
+            blanks.forEach(el => {
+                if (globalRecallEnabled) {
+                    el.classList.remove('revealed');
+                    el.onclick = function(e) {
+                        e.stopPropagation();
+                        this.classList.toggle('revealed');
+                    };
                 } else {
-                    li.style.display = 'none';
+                    el.classList.add('revealed');
+                    el.onclick = null;
                 }
             });
         }
 
-        // Chart.js Configuration
-        function initTimelineChart() {
-            const ctx = document.getElementById('examTimelineChart');
-            if(!ctx) return;
-            
-            const chart = new Chart(ctx, {
-                type: 'bar',
-                data: {
-                    labels: [
-                        'الكرب الحاد (ASD)', 
-                        'الاكتئاب الرئيس (MDD)', 
-                        'كرب ما بعد الصدمة (PTSD)', 
-                        'القلق العام (GAD)', 
-                        'الاكتئاب المزمن عسر المزاج', 
-                        'دورية المزاج (Cyclothymia)'
-                    ],
-                    datasets: [{
-                        label: 'الحد الأدنى لشرط المدة المطلوبة بالأيام',
-                        data: [3, 14, 30, 180, 730, 730],
-                        backgroundColor: [
-                            'rgba(180, 83, 9, 0.7)',
-                            'rgba(15, 118, 110, 0.7)',
-                            'rgba(190, 24, 74, 0.7)',
-                            'rgba(9, 79, 70, 0.7)',
-                            'rgba(109, 40, 217, 0.7)',
-                            'rgba(137, 85, 227, 0.7)'
-                        ],
-                        borderColor: [
-                            'rgb(146, 64, 14)',
-                            'rgb(13, 94, 88)',
-                            'rgb(159, 18, 57)',
-                            'rgb(6, 60, 53)',
-                            'rgb(90, 24, 154)',
-                            'rgb(109, 40, 217)'
-                        ],
-                        borderWidth: 1,
-                        borderRadius: 4
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    indexAxis: 'y',
-                    plugins: {
-                        legend: { display: false },
-                        tooltip: {
-                            callbacks: {
-                                label: function(context) {
-                                    let val = context.raw;
-                                    if(val === 730) return ' سنتين كاملتين للتشخيص العلمي';
-                                    if(val === 180) return ' 6 أشهر متصلة';
-                                    if(val === 30) return ' شهر كامل';
-                                    if(val === 14) return ' أسبوعين على الأقل';
-                                    if(val === 3) return ' 3 أيام';
-                                    return val + ' يوم';
-                                }
-                            }
-                        }
-                    },
-                    scales: {
-                        x: {
-                            type: 'logarithmic',
-                            title: { display: true, text: 'المدة الزمنية بالأيام (مقياس لوغاريتمي)', font: { family: 'Tajawal', size: 9 } }
-                        },
-                        y: {
-                            ticks: { font: { family: 'Tajawal', size: 9, weight: 'bold' } }
-                        }
-                    }
-                }
-            });
-            activeCharts.push(chart);
-        }
-
-        function initMoodComparisonChart() {
-            const ctx = document.getElementById('bipolarComparisonChart');
-            if(!ctx) return;
-
-            const chart = new Chart(ctx, {
-                type: 'radar',
-                data: {
-                    labels: [
-                        'شدة نوبة الهوس الكاملة', 
-                        'شدة نوبة الهوس الخفيف', 
-                        'شدة وعمق نوبة الاكتئاب', 
-                        'التدهور الوظيفي والاجتماعي', 
-                        'خطورة الذهان والتنويم'
-                    ],
-                    datasets: [
-                        {
-                            label: 'ثنائي القطب النوع الأول (Bipolar I)',
-                            data: [5, 1, 4, 5, 5],
-                            backgroundColor: 'rgba(15, 118, 110, 0.1)',
-                            borderColor: 'rgb(15, 118, 110)',
-                            pointBackgroundColor: 'rgb(15, 118, 110)',
-                            borderWidth: 1.5
-                        },
-                        {
-                            label: 'ثنائي القطب النوع الثاني (Bipolar II)',
-                            data: [0, 4, 5, 3, 0],
-                            backgroundColor: 'rgba(180, 83, 9, 0.1)',
-                            borderColor: 'rgb(180, 83, 9)',
-                            pointBackgroundColor: 'rgb(180, 83, 9)',
-                            borderWidth: 1.5
-                        },
-                        {
-                            label: 'اضطراب دورية المزاج (Cyclothymia)',
-                            data: [0, 2.5, 2, 1, 0],
-                            backgroundColor: 'rgba(109, 40, 217, 0.1)',
-                            borderColor: 'rgb(109, 40, 217)',
-                            pointBackgroundColor: 'rgb(109, 40, 217)',
-                            borderWidth: 1.5
-                        }
-                    ]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: { 
-                            position: 'bottom',
-                            rtl: true,
-                            labels: { font: { family: 'Tajawal', size: 9 }, boxWidth: 8 }
-                        }
-                    },
-                    scales: {
-                        r: {
-                            min: 0,
-                            max: 5,
-                            ticks: { display: false },
-                            pointLabels: { font: { family: 'Tajawal', size: 9, weight: 'bold' } }
-                        }
-                    }
-                }
-            });
-            activeCharts.push(chart);
-        }
-
-        // Bootstrapping App
+        // Bootstrapping
         window.onload = () => {
-            loadSection('intro');
+            switchTab('overview');
         };
     </script>
 </body>
